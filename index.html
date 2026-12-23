@@ -61,7 +61,7 @@ details.extra{margin-bottom:12px;border:1px dashed var(--line);border-radius:8px
 details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
 .extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .extra-grid .field{margin:0}
-.modes{display:inline-flex;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.modes{display:inline-flex;flex-wrap:wrap;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 .modes button{border:0;background:transparent;color:var(--sub);padding:7px 20px;font-weight:700;font-size:14px;cursor:pointer}
 .modes button[aria-selected="true"]{background:var(--accent);color:var(--panel)}
 [hidden]{display:none!important}
@@ -246,6 +246,42 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
 #esFields .extra-grid{grid-template-columns:1fr 1fr;margin-bottom:12px}
 #esFields #f-es_body{min-height:380px}
 #enFields #f-en_body{min-height:380px} #enFields #f-en_req{min-height:170px}
+/* dodaダイレクトのスカウト（2026-12-23 管理画面「送信設定プレビュー」のスマホ表示に合わせた。お知らせメール1行24字／オファー詳細の本文23字） */
+.screen.dd{width:max-content;max-width:calc(100vw - 54px);background:#fff;color:#111;font-family:var(--f-en);scrollbar-width:thin}
+.dd .d-in{width:376px}
+.dd .wline{white-space:nowrap;min-height:0}
+.dd .wline.bad{background:#fde3e1;box-shadow:inset 3px 0 0 #c9302c}
+.dd .wline.warn{background:#fff2c9;box-shadow:inset 3px 0 0 #a86b00}
+.dd .t14{font-size:14px;line-height:20.5px;width:338px}
+.dd .t15{font-size:15px;line-height:20.7px;width:347px}
+.dd .t13{font-size:13px;line-height:18px;width:347px}
+.dd .d-red{background:#f5445f;color:#fff;font-weight:700;font-size:14px;padding:11px 25px}
+.dd .d-what{background:#fdeef0;font-size:10px;line-height:1.5;padding:8px 20px;display:flex;gap:8px;align-items:center}
+.dd .d-what b{background:#fff;color:#f5445f;border-radius:4px;padding:4px 7px;white-space:nowrap}
+.dd .d-to{font-size:14px;line-height:1.5;text-align:center;padding:26px 10px 24px}
+.dd .d-mail{background:#fdeff1;padding:20px 19px 30px}
+.dd .d-h{color:#f5445f;font-weight:700;font-size:17px;text-align:center;border-bottom:1px solid #f5445f;padding-bottom:3px;margin:0 0 15px}
+.dd .t14 + .d-h,.dd .d-b2 + .d-h{margin-top:22px}
+.dd .d-b1,.dd .d-b2{width:264px;margin:20px auto 0;height:52px;line-height:52px;text-align:center;font-size:16px}
+.dd .d-b1{background:#fff;border:1px solid #bbb;line-height:50px;color:#333}.dd .d-b1::before{content:"♡ ";color:#0a7fc4;font-size:20px}
+.dd .d-b2{background:#82ab2b;color:#fff;margin-top:17px}
+.dd .d-b2 + .d-h{margin-top:30px}
+.dd .d-coname{text-align:center;font-size:15px;margin-bottom:24px}
+.dd .d-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #ddd;font-size:10px}
+.dd .d-nav b{color:#0a7fc4;font-size:24px;line-height:1}
+.dd .d-top{background:#f1fafe;padding:12px 16px 8px;border-bottom:4px solid #0a7fc4}
+.dd .d-back{color:#0a7fc4;font-size:14px}
+.dd .d-seg{display:flex;border:1px solid #0a7fc4;border-radius:4px;overflow:hidden;margin:8px 0 16px;font-weight:700;font-size:13px;text-align:center;line-height:34px}
+.dd .d-seg span{flex:1;color:#0a7fc4;background:#fff}.dd .d-seg span.on{background:#0a7fc4;color:#fff}
+.dd .d-badge{display:inline-block;background:#ff6a00;color:#fff;font-weight:700;font-size:11px;border-radius:10px;padding:1px 11px}
+.dd .d-sub{background:#f0f0f0;padding:12px 14px 13px 16px}
+.dd .d-sub b{display:block;font-size:15px;margin-bottom:9px}
+.dd .d-msg{padding:16px 13px 6px 16px}
+.dd .d-fixed{font-size:15px;line-height:20.7px;color:#777;padding:14px 13px 18px 16px}
+.dd .d-gb{margin:10px 16px;height:46px;line-height:46px;text-align:center;border-radius:6px;background:#6db52c;color:#fff;font-weight:700;font-size:15px}
+.dd .d-empty{color:#999;font-size:13px}
+@media (max-width:430px){.dd .d-in{zoom:.85}}
+#f-dd_reason{min-height:120px} #f-dd_body{min-height:380px}
 /* Airワーク採用ページ風 */
 .a-head{padding:14px;background:var(--accent-soft)}
 .a-head .co{font-size:12px;color:var(--sub);margin-bottom:6px}
@@ -289,6 +325,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <button role="tab" id="mode-scout" aria-selected="false" type="button">スカウト文面</button>
       <button role="tab" id="mode-en" aria-selected="false" type="button">エンダイレクト 原稿</button>
       <button role="tab" id="mode-ens" aria-selected="false" type="button">エンダイレクト スカウト</button>
+      <button role="tab" id="mode-doda" aria-selected="false" type="button">dodaダイレクト スカウト</button>
     </div>
   </div>
   <div class="ctrl">
@@ -330,6 +367,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
     </div>
     <div id="enFields" hidden></div>
     <div id="esFields" hidden></div>
+    <div id="dodaFields" hidden></div>
     <div id="scoutFields" hidden>
     <div class="extra-grid">
       <div class="field"><label for="f-sco">会社名</label><input id="f-sco" type="text" autocomplete="off"></div>
@@ -360,6 +398,8 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <button role="tab" id="tab-sind" aria-selected="false" type="button">Indeed スカウト</button>
       <button role="tab" id="tab-en" aria-selected="false" type="button">エン転職ダイレクト</button>
       <button role="tab" id="tab-ens" aria-selected="false" type="button">エン転職ダイレクト スカウト</button>
+      <button role="tab" id="tab-dmail" aria-selected="false" type="button">doda お知らせメール</button>
+      <button role="tab" id="tab-doffer" aria-selected="false" type="button">doda オファー詳細</button>
     </div>
     <div class="phone"><div class="screen" id="screen"></div></div>
     <div class="legend">
@@ -367,6 +407,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <span><i class="sw" style="background:var(--warn)"></i>折り返す箇条書き</span>
       <span id="legW">折り返しは1行<b id="wlab">26</b>字で再現（iPhoneのIndeedアプリ＝26字）</span>
       <span id="legEn" hidden>管理画面のプレビュー（スマートフォン表示）と同じ文字サイズ・幅で折り返します。1行の目安：概要22字／仕事内容・給与23字／応募資格など25字</span>
+      <span id="legDd" hidden>dodaダイレクトの管理画面のプレビュー（スマホ表示）に合わせた目安です。1行は、お知らせメール24字／オファー詳細の本文23字</span>
     </div>
   </section>
 
@@ -405,6 +446,14 @@ const enLen = s => Array.from(s.replace(/\n/g, "")).length; // エンの管理�
 $("enFields").innerHTML = `<div class="field"><label for="f-en_co">会社名</label><input id="f-en_co" type="text" autocomplete="off"></div>` + EN.map(([k, n, max, req]) => `<div class="field">
   <div class="field-head"><label for="f-${k}">${n}${req ? "（必須）" : ""}</label><span class="count" id="c-${k}"></span></div>
   ${EN_INPUT.includes(k) ? `<input id="f-${k}" type="text" autocomplete="off">` : `<textarea id="f-${k}" spellcheck="false"></textarea>`}</div>`).join("");
+/* dodaダイレクトのスカウト：[キー, 欄の名前, 上限, 必須, 文字サイズ, 1行の幅px]。上限は管理画面の表示どおり。改行も1字に数える（少なめに見積もる側） */
+const DD = [["dd_title","求人タイトル",50,1,14,338],["dd_subj","スカウトメール件名",100,1,13,347],["dd_reason","スカウト理由",150,0,14,338],["dd_body","スカウトメール本文",1416,1,15,347]];
+const DD_NOTE = {dd_title:"掲載中の求人のタイトルです。お知らせメールの一番上に出ます。", dd_subj:"「面接確約」の印は自動で付きます。スマホでは最初の15字ほどが特に見られます。", dd_reason:"お知らせメールで、本文より先に全文が出ます。", dd_body:"目安は500〜600字です。件名・本文には「＠直近の勤務先会社名」「＠直近の職種中分類」を差し込めます。"};
+const ddTag = s => s.replace(/＠直近の勤務先会社名/g, "株式会社○○").replace(/＠直近の職種中分類/g, "○○職");
+$("dodaFields").innerHTML = `<div class="field"><label for="f-dd_co">会社名</label><input id="f-dd_co" type="text" autocomplete="off"></div>` + DD.map(([k, n, , req]) => `<div class="field">
+  <div class="field-head"><label for="f-${k}">${n}${req ? "（必須）" : ""}</label><span class="count" id="c-${k}"></span></div>
+  ${k === "dd_title" || k === "dd_subj" ? `<input id="f-${k}" type="text" autocomplete="off">` : `<textarea id="f-${k}" spellcheck="false"></textarea>`}
+  <p class="sc-note" style="margin:0">${DD_NOTE[k]}</p></div>`).join("");
 /* エンのスカウト入力欄：[キー, 欄の名前, 上限, 文字サイズ, 折り返しの幅, 太字]。上限はスカウトテンプレートの登録画面の表示どおり。改行は字数に数えない */
 const ES = [["es_subj","スカウト件名",100,16,325,1],["es_why","スカウト理由",150,11,245,0],["es_body","スカウト本文",1500,13,325,0]];
 const ES_INFO = [["es_co","会社名"],["es_title","送る求人のタイトル"],["es_div","リクルーターの部署"],["es_name","リクルーターの名前"]];
@@ -412,8 +461,8 @@ const ES_NOTE = {es_why:"「続きを見る」を押す前に読めるのは、�
 $("esFields").innerHTML = `<div class="extra-grid">${ES_INFO.map(([k, n]) => `<div class="field"><label for="f-${k}">${n}</label><input id="f-${k}" type="text" autocomplete="off"></div>`).join("")}</div>` + ES.map(([k, n]) => `<div class="field">
   <div class="field-head"><label for="f-${k}">${n}（必須）</label><span class="count" id="c-${k}"></span></div>
   ${k === "es_subj" ? `<input id="f-${k}" type="text" autocomplete="off">` : `<textarea id="f-${k}" spellcheck="false"></textarea>`}${ES_NOTE[k] ? `<p class="sc-note">${ES_NOTE[k]}</p>` : ""}</div>`).join("");
-const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind"), en_co:$("f-en_co"), ...Object.fromEntries([...EN, ...ES, ...ES_INFO].map(e => [e[0], $("f-" + e[0])]))};
-const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ", ...Object.fromEntries([...EN, ...ES].map(e => [e[0], e[1]]))};
+const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind"), en_co:$("f-en_co"), ...Object.fromEntries(EN.map(e => [e[0], $("f-" + e[0])])), dd_co:$("f-dd_co"), ...Object.fromEntries([...DD, ...ES, ...ES_INFO].map(e => [e[0], $("f-" + e[0])]))};
+const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ", ...Object.fromEntries([...EN, ...DD, ...ES].map(e => [e[0], e[1]]))};
 // スカウトの上限：Airワークの件名は30字目安（画面は100字まで入る）、本文は約500字を超えると送信できない（画面の表示は2000字）。Indeedの自動アプローチは300字
 const SUBJ_MAX = 30, SAIR_MAX = 500, SIND_MAX = 300;
 const CATCH_MAX = 30; // Airワークのキャッチコピーは30字を超えると保存できない
@@ -513,6 +562,18 @@ const SAMPLE = {
   en_loc:"東京都世田谷区", en_acc:"三軒茶屋駅から徒歩3分", en_time:"9:00〜18:00（休憩60分）", en_type:"正社員", en_term:"",
   en_pay:"月給25万円〜32万円\n※経験に応じて決定します", en_ex1:"", en_ex2:"", en_ex3:"", en_raise:"", en_bonus:"",
   en_wel:"資格取得サポート", en_hol:"週2日休み", en_how:"", en_flow:"", en_tel:"",
+  dd_co:"見本フィットネス株式会社（架空）", dd_title:"パーソナルトレーナー／研修3ヶ月／週2日休み・残業ほぼなし",
+  dd_subj:"【接客3年の経験をトレーナーに】未経験から始められる／週2日休み",
+  dd_reason:"飲食店で3年間、常連のお客様を増やしてこられたと拝見しました。当社のトレーナーも、会員さまとの会話から目標を一緒に決める仕事です。",
+  dd_body:`見本フィットネス株式会社の採用担当です。
+三軒茶屋で24時間ジムを運営しています。
+
+■研修は3ヶ月、基礎から学べます
+■週2日休み、残業ほぼなし
+■月給25万円〜32万円
+
+くわしい仕事内容は求人票にまとめました。
+ご応募お待ちしております。`,
   es_co:"見本フィットネス株式会社（架空）", es_title:"パーソナルトレーナー（未経験歓迎）", es_div:"人事部", es_name:"見本 太郎",
   es_subj:"未経験×研修3ヶ月｜駅3分・週2日休み・月給25万円〜32万円",
   es_why:`接客のご経験があり、お客様のお話を丁寧に聞いてこられた点に魅力を感じ、ご連絡しました。
@@ -555,7 +616,7 @@ const KINSOKU = "、。，．・：；？！゛゜ヽヾゝゞ々ー）」』】
 let enPx = 0, enW = 331, enB = false; const enCache = new Map();
 const enMeas = document.body.appendChild(Object.assign(document.createElement("div"), {className:"en-meas"}));
 function enWrap(line){
-  const key = [enPx, enW, enB, line].join("|"); if (enCache.has(key)) return enCache.get(key);
+  const key = enPx + "|" + enW + "|" + line; if (enCache.has(key)) return enCache.get(key);
   enMeas.classList.toggle("b", enB); enMeas.style.width = enW + "px"; enMeas.style.fontSize = enPx + "px"; enMeas.textContent = line;
   const n = enMeas.firstChild, out = [];
   if (!n) return [""];
@@ -570,7 +631,8 @@ function enWrap(line){
   if (enCache.size > 3000) enCache.clear();
   enCache.set(key, out); return out;
 }
-function withEn(px, fn, wd = 331, b = px === 15 || px === 18){ const w = W; enPx = px; enW = wd; enB = !!b; W = Math.floor(wd / px); try { return fn(); } finally { enPx = 0; W = w; } }
+function withPx(px, wpx, bold, fn){ const w = W; enPx = px; enW = wpx; enB = bold; W = Math.floor(wpx / px); try { return fn(); } finally { enPx = 0; W = w; } }
+const withEn = (px, fn) => withPx(px, 331, px === 15 || px === 18, fn);
 function wrap(line){
   if (enPx) return enWrap(line);
   const out = []; let cur = "", cwid = 0;
@@ -713,6 +775,7 @@ function runChecks(){
   if (mode === "scout") return scoutChecks(out);
   if (mode === "en") return enChecks(out);
   if (mode === "ens") return esChecks(out);
+  if (mode === "doda") return ddChecks(out);
   const t = F.title.value, c = F.catch.value;
   for (const w of TITLE_BANNED) if (t.includes(w)) out.push({lv:"bad", key:"title", line:0, msg:`職種名に「${w}」は入れられません`, fix:"待遇や条件はキャッチコピーか本文で伝えます"});
   if (len(c) > CATCH_MAX) out.push({lv:"bad", key:"catch", line:0, msg:`キャッチコピーが${len(c)}字です`, fix:`Airワークは${CATCH_MAX}字を超えると保存できません。${len(c) - CATCH_MAX}字削ります`});
@@ -728,6 +791,22 @@ function enChecks(out){
     if (v.trim() && !EN_INPUT.includes(k)) withEn(px, () => checkBlock(k, v, out));
   }
   if (empty.length) out.push({lv:"info", key:EN.find(e => e[1] === empty[0])[0], line:-1, msg:`必須の欄が空です：${empty.join("・")}`, fix:"エンの管理画面では必須の欄です"});
+  return out;
+}
+function ddChecks(out){
+  const NG = [[/会員\s*(No|番号|ID)/i, "会員番号は書けません"], [/閲覧|未読|既読/, "閲覧・未読など、相手の行動にふれる記載はできません"], [/https?:\/\/|www\./, "サイトのリンクは載せられません"]];
+  for (const [k, n, max, req, px, w] of DD){
+    const v = ddTag(F[k].value), raw = F[k].value;
+    if (!raw.trim()){ if (req) out.push({lv:"info", key:k, line:-1, msg:`${n}が空です`, fix:"dodaの管理画面では必須の欄です"}); continue; }
+    if (len(raw) > max) out.push({lv:"bad", key:k, line:-1, msg:`${n}が${len(raw)}字です（上限${max}字）`, fix:`${len(raw) - max}字削ります`});
+    if (k === "dd_reason" || k === "dd_body") withPx(px, w, false, () => checkBlock(k, v, out));
+    if (k === "dd_title") continue;
+    for (const [re, why] of NG){ const m = raw.match(re); if (m) out.push({lv:"bad", key:k, line:lineIndexOf(raw, m[0]), msg:`「${m[0]}」が入っています`, fix:why}); }
+    const m = raw.match(/[♪！!]/); if (m) out.push({lv:"warn", key:k, line:lineIndexOf(raw, m[0]), msg:`スカウトに「${m[0]}」が入っています`, fix:"スカウトは！・♪を使わず、句点（。）で結びます"});
+    if (k !== "dd_subj" && raw.includes("レジュメを拝見")) out.push({lv:"warn", key:k, line:lineIndexOf(raw, "レジュメを拝見"), msg:"「レジュメを拝見」", fix:"スカウトでは使わない言い回しです"});
+  }
+  for (const x of out) if (x.fix.startsWith("文末に「！」")) x.fix = "2文をつなぐか、文末を変えてリズムをつけます（スカウトでは！・♪を使わない）";
+  if (/面接確約/.test(F.dd_subj.value)) out.push({lv:"warn", key:"dd_subj", line:0, msg:"件名に「面接確約」が入っています", fix:"件名の上に印が自動で付きます。先頭の15字は、相手の経験や仕事の特徴に使えます"});
   return out;
 }
 function scoutChecks(out){
@@ -755,9 +834,9 @@ function esChecks(out){
     const v = F[k].value;
     if (enLen(v) > max) out.push({lv:"bad", key:k, line:-1, msg:`${n}が${enLen(v)}字です（上限${max}字）`, fix:`${enLen(v) - max}字削ります`});
     if (!v.trim()) continue;
-    if (k !== "es_subj") withEn(px, () => checkBlock(k, v, out), wd, b);
+    if (k !== "es_subj") withPx(px, wd, b, () => checkBlock(k, v, out));
     else {
-      const vis = withEn(px, () => wrap(v), wd, b), last = vis[vis.length - 1];
+      const vis = withPx(px, wd, b, () => wrap(v)), last = vis[vis.length - 1];
       if (vis.length > 1 && width(last) <= 3) out.push({lv:"bad", key:k, line:0, msg:`「${last}」だけが次の行に落ちます`, fix:`あと${Math.ceil(width(last))}字短くすると${vis.length - 1}行に収まります`});
       if (/[♪！!]/.test(v)) out.push({lv:"warn", key:k, line:0, msg:"件名に！や♪が入っています", fix:"件名は「訴求A×訴求B｜条件・数字」の形で、！♪は付けません"});
     }
@@ -782,6 +861,7 @@ function counts(){
   set("c-ssubj", "ssubj", SUBJ_MAX); set("c-sair", "sair", SAIR_MAX); set("c-sind", "sind", SIND_MAX);
   for (const [k,, max] of EN) if (max) set("c-" + k, k, max);
   for (const [k,, max] of ES) set("c-" + k, k, max);
+  for (const [k,, max] of DD){ const n = len(F[k].value); $("c-" + k).innerHTML = `<span class="${n > max ? "over" : ""}"><b>${fmt(n)}</b> / ${fmt(max)}字</span>`; }
 }
 
 /* ---------- プレビュー ---------- */
@@ -842,9 +922,34 @@ function renderEn(box){
     <div class="e-apply"><div class="h">応募方法</div>${how("応募方法","en_how")}${how("入社までの流れ","en_flow")}${how("連絡先","en_tel")}</div>
     <div class="e-btn">応募ページ</div><div class="e-btn g">気になる</div></div></div>`;
 }
+function renderDoda(box){
+  const t = (k, px, w, d) => `<div class="t${px}">${F[k].value.trim() ? withPx(px, w, false, () => renderText(ddTag(F[k].value).replace(/\s+$/, ""))) : `<span class="d-empty">${d}</span>`}</div>`;
+  const co = val("dd_co", "会社名");
+  if (media === "dmail"){
+    box.innerHTML = `<div class="d-in">
+      <div class="d-red">プレミアムオファーされました</div>
+      <div class="d-what"><b>dodaのプレミアムオファーとは</b><span>dodaが自動で付ける説明文</span></div>
+      <div class="d-to">○○様が${co}からプレミアムオファーされました。</div>
+      <div class="d-mail">
+        <div class="d-h">募集職種</div>${t("dd_title", 14, 338, "求人タイトル")}
+        <div class="d-h">あなたにオファーした理由</div>${t("dd_reason", 14, 338, "スカウト理由を入れると、ここに出ます")}
+        <div class="d-b1">気になるリストに入れる</div><div class="d-b2">あなただけの求人を見る</div>
+        <div class="d-h">オファー企業</div><div class="d-coname">${co}</div>
+        <div class="d-h">オファー内容</div>${t("dd_body", 14, 338, "本文を入れると、ここに出ます")}
+      </div></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="d-in">
+    <div class="d-nav"><span>お知らせ</span><span>会員専用</span><b>doda</b><span>気になる</span><span>メニュー</span></div>
+    <div class="d-top"><div class="d-back">〈 一覧へ</div><div class="d-seg"><span class="on">メッセージ詳細</span><span>求人詳細</span></div><span class="d-badge">面接確約</span></div>
+    <div class="d-sub"><b>${co}</b>${t("dd_subj", 13, 347, "件名")}</div>
+    <div class="d-msg">${t("dd_body", 15, 347, "本文を入れると、ここに出ます")}</div>
+    <div class="d-fixed">＜dodaからのお知らせ＞<br>（dodaの定型文が入ります）</div>
+    <div class="d-gb">この企業に質問する</div><div class="d-gb">求人詳細</div></div>`;
+}
 let esOpen = false; // スカウト理由の「続きを見る」。実物と同じく、最初は閉じている
 function renderEs(box){
-  const t = k => { const [,,, px, wd, b] = ES.find(e => e[0] === k), v = F[k].value.replace(/\s+$/, ""); return v ? withEn(px, () => renderText(v), wd, b) : ""; };
+  const t = k => { const [,,, px, wd, b] = ES.find(e => e[0] === k), v = F[k].value.replace(/\s+$/, ""); return v ? withPx(px, wd, b, () => renderText(v)) : ""; };
   const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   box.innerHTML = `<div class="e-in"><div class="x-bar">スカウト</div><div class="x-page">
     <div class="x-limit">${sv('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>')}<span>応募期限まで <b>◯ 日</b>です。早めに応募をお願いします。</span></div>
@@ -871,7 +976,9 @@ function renderPreview(){
   box.classList.toggle("en", media === "en" || media === "ens");
   box.classList.toggle("es", media === "ens");
   if (media === "ens") return renderEs(box);
+  box.classList.toggle("dd", mode === "doda");
   if (media === "en") return renderEn(box);
+  if (mode === "doda") return renderDoda(box);
   const coRaw = F.sco.value.trim() || F.co.value.trim();
   const co = esc(coRaw || "会社名"), coInit = esc(Array.from(coRaw.replace(/株式会社|有限会社|合同会社|[（(].*$/g, "").trim() || "社")[0]);
   const jobCard = btn => `<div class="s-job"><b>${esc(F.stitle.value.trim() || F.title.value.trim() || "職種名")}</b><span>${co}</span><span class="s-btn">${btn}</span></div>`;
@@ -966,6 +1073,7 @@ function renderIssues(){
   const n = lv => is.filter(i => i.lv === lv).length;
   if (mode === "scout") $("c-total").innerHTML = `Airワーク <b>${fmt(len(F.sair.value))}</b>字／Indeed <b>${fmt(len(F.sind.value))}</b>字`;
   else if (mode === "en") $("c-total").innerHTML = `具体的な仕事内容 <b>${fmt(enLen(F.en_body.value))}</b>字`;
+  else if (mode === "doda") $("c-total").innerHTML = `スカウト理由 <b>${fmt(len(F.dd_reason.value))}</b>字／本文 <b>${fmt(len(F.dd_body.value))}</b>字`;
   else if (mode === "ens") $("c-total").innerHTML = `スカウト本文 <b>${fmt(enLen(F.es_body.value))}</b>字`;
   else $("c-total").innerHTML = `仕事内容＋求める人材 <b>${fmt(lenNoSpace(F.body.value) + lenNoSpace(F.req.value))}</b>字`;
   $("summary").innerHTML = is.length
@@ -1004,31 +1112,32 @@ function onInput(){ $("sampleNote").hidden = true; clearTimeout(timer); timer = 
 Object.values(F).forEach(el => el.addEventListener("input", onInput));
 function fill(d){ for (const k in F) F[k].value = d[k] || ""; update(); }
 function clearAll(){
-  const keys = mode === "ens" ? [...ES, ...ES_INFO].map(e => e[0]) : mode === "en" ? ["en_co", ...EN.map(e => e[0])] : mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
+  const keys = mode === "ens" ? [...ES, ...ES_INFO].map(e => e[0]) : mode === "doda" ? ["dd_co", ...DD.map(e => e[0])] : mode === "en" ? ["en_co", ...EN.map(e => e[0])] : mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
   const d = Object.fromEntries(Object.entries(F).map(([k, el]) => [k, keys.includes(k) ? "" : el.value]));
-  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; (mode === "ens" ? F.es_subj : mode === "en" ? F.en_title : F.title).focus(); }
+  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; (mode === "ens" ? F.es_subj : mode === "doda" ? F.dd_subj : mode === "en" ? F.en_title : F.title).focus(); }
 $("clearBtn").onclick = clearAll; $("clearBtn2").onclick = clearAll;
 $("wsel").onchange = e => { W = +e.target.value; $("wlab").textContent = W; update(); };
-function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind","en","ens"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
+function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind","en","dmail","doffer","ens"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
 const LEG_EN = $("legEn").textContent;
 function setMode(m){
   mode = m;
-  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout"); $("mode-en").setAttribute("aria-selected", m === "en"); $("mode-ens").setAttribute("aria-selected", m === "ens");
-  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout"; $("enFields").hidden = m !== "en"; $("esFields").hidden = m !== "ens";
+  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout"); $("mode-en").setAttribute("aria-selected", m === "en"); $("mode-ens").setAttribute("aria-selected", m === "ens"); $("mode-doda").setAttribute("aria-selected", m === "doda");
+  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout"; $("enFields").hidden = m !== "en"; $("dodaFields").hidden = m !== "doda"; $("esFields").hidden = m !== "ens";
   const isEn = m === "en" || m === "ens";
-  $("tab-en").hidden = m !== "en"; $("tab-ens").hidden = m !== "ens"; $("wselLab").hidden = $("wsel").hidden = $("legW").hidden = isEn; $("legEn").hidden = !isEn;
-  if (isEn) $("legEn").textContent = m === "en" ? LEG_EN : "エンのスマートフォン用スカウト画面と同じ文字サイズ・幅で折り返します。1行の目安：件名20字／スカウト理由22字／スカウト本文25字";
+  $("tab-en").hidden = m !== "en"; $("tab-ens").hidden = m !== "ens"; $("wselLab").hidden = $("wsel").hidden = $("legW").hidden = isEn || m === "doda"; $("legEn").hidden = !isEn;
+  if (isEn) $("legEn").textContent = m === "en" ? LEG_EN : "エンのスマートフォン用スカウト画面と同じ文字サイズ・幅で折り返します。1行の目安：件名20字／スカウト理由22字／スカウト本文25字"; $("legDd").hidden = m !== "doda";
+  for (const t of ["dmail","doffer"]) $("tab-"+t).hidden = m !== "doda";
   $("props").innerHTML = ""; $("aiStatus").textContent = ""; $("gptText").hidden = true;
   for (const t of ["list","indeed","air"]) $("tab-"+t).hidden = m !== "job";
   for (const t of ["sair","sind"]) $("tab-"+t).hidden = m !== "scout";
-  $("pgTitle").textContent = m === "ens" ? "エンダイレクト スカウトプレビュー" : m === "en" ? "エンダイレクト 原稿プレビュー" : m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
-  $("pgLead").textContent = m === "ens" ? "スカウト文面を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "en" ? "原稿を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
-  $("sampleNote").querySelector("span").textContent = m !== "scout" && m !== "ens" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
+  $("pgTitle").textContent = m === "ens" ? "エンダイレクト スカウトプレビュー" : m === "doda" ? "dodaダイレクト スカウトプレビュー" : m === "en" ? "エンダイレクト 原稿プレビュー" : m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
+  $("pgLead").textContent = m === "ens" ? "スカウト文面を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "doda" ? "スカウト文面を貼ると、欄ごとの文字数、dodaのお知らせメールとオファー詳細のスマホでの見え方、読みにくい箇所を確認できます。" : m === "en" ? "原稿を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
+  $("sampleNote").querySelector("span").textContent = m !== "scout" && m !== "doda" && m !== "ens" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
   try { localStorage.setItem(KEY + "-mode", m); } catch(e){}
-  setTab(isEn ? m : m === "job" ? "list" : "sair");
+  setTab(m === "doda" ? "dmail" : isEn ? m : m === "job" ? "list" : "sair");
   renderIssues();
 }
-$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout"); $("mode-en").onclick = () => setMode("en"); $("mode-ens").onclick = () => setMode("ens");
+$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout"); $("mode-en").onclick = () => setMode("en"); $("mode-ens").onclick = () => setMode("ens"); $("mode-doda").onclick = () => setMode("doda"); $("tab-dmail").onclick = () => setTab("dmail"); $("tab-doffer").onclick = () => setTab("doffer");
 $("tab-list").onclick = () => setTab("list"); $("tab-indeed").onclick = () => setTab("indeed"); $("tab-air").onclick = () => setTab("air"); $("tab-sair").onclick = () => setTab("sair"); $("tab-sind").onclick = () => setTab("sind");
 
 const saved = load();
@@ -1036,12 +1145,13 @@ if (saved && Object.values(saved).some(v => v)) {
   // スカウトが空のまま保存されている人には、スカウトだけ見本を入れる
   if (!["ssubj","sair","sind"].some(k => saved[k])) for (const k of ["sco","stitle","ssubj","sair","sind"]) saved[k] = SAMPLE[k];
   if (!Object.keys(saved).some(k => k.startsWith("en_"))) for (const k in SAMPLE) if (k.startsWith("en_")) saved[k] = SAMPLE[k];
+  if (!Object.keys(saved).some(k => k.startsWith("dd_"))) for (const k in SAMPLE) if (k.startsWith("dd_")) saved[k] = SAMPLE[k];
   if (!Object.keys(saved).some(k => k.startsWith("es_"))) for (const k in SAMPLE) if (k.startsWith("es_")) saved[k] = SAMPLE[k];
   fill(saved); $("sampleNote").hidden = true;
 } else fill(SAMPLE);
 let savedMode = "job"; try { savedMode = localStorage.getItem(KEY + "-mode") || "job"; } catch(e){}
-setMode(["scout","en","ens"].includes(savedMode) ? savedMode : "job");
-document.fonts?.ready.then(() => { enCache.clear(); if (mode === "en" || mode === "ens") update(); });
+setMode(["scout","en","doda","ens"].includes(savedMode) ? savedMode : "job");
+document.fonts?.ready.then(() => { enCache.clear(); if (mode !== "job" && mode !== "scout") update(); });
 
 /* ---------- AIの提案 ---------- */
 let sample = null, ctl = null;
@@ -1074,6 +1184,29 @@ ${issueText}
 ${F.sair.value}
 【Indeed本文】
 ${F.sind.value}`;
+  if (mode === "doda") return `あなたは求人スカウト文面の編集者です。下のdodaダイレクトのスカウト文面を、スマホで読みやすくするための修正案を出してください。
+
+守ること：
+- 事実・数字・条件・会社名・固有名詞は1つも変えない。文面にない情報を足さない
+- 上限：件名100字、スカウト理由150字、本文1,416字（本文は500〜600字が目安）
+- スマホの1行は、スカウト理由24字、本文23字で折り返す
+- お知らせメールは「求人タイトル→スカウト理由→求人を見るボタン→本文」の順に出る。件名は最初の15字ほどが特に見られる
+- 「面接確約」は自動で表示されるので件名に入れない。会員番号、閲覧・未読、サイトのリンクは書かない
+- ！・♪は使わず句点で結ぶ。「レジュメを拝見」は使わない
+- 「＠直近の勤務先会社名」「＠直近の職種中分類」は差し込み用の印なので、そのまま残す
+- 1〜3字だけ次の行に落ちる行をなくす。1文は1行、文の途中で改行しない
+
+${forGpt ? `出力：直す箇所を最大8件、効果の大きい順に「■欄の名前／元：／直し：／理由：（30字以内）」の形で並べる。前置き・まとめは書かない。最後に、反映した件名・スカウト理由・本文の全文を【】の見出しつきで出す。` : `出力：JSON配列だけを返す。最大8件。[{"field":"スカウト理由","before":"文面の行をそのまま","after":"直した後","reason":"30字以内"}] field は「スカウトメール件名」「スカウト理由」「スカウトメール本文」のどれか。before は1字も変えずに写す。直す必要がなければ [] を返す。`}
+
+自動チェックで見つかった点：
+${issueText}
+
+文面：
+【求人タイトル（変更しない）】${F.dd_title.value}
+【スカウトメール件名】${F.dd_subj.value}
+【スカウト理由】${F.dd_reason.value}
+【スカウトメール本文】
+${F.dd_body.value}`;
   if (mode === "ens") return `あなたは求人スカウト文面の編集者です。下のエン転職ダイレクトのスカウト文面を、スマホで読みやすくするための修正案を出してください。
 
 守ること：
@@ -1147,8 +1280,10 @@ ${F.body.value}
 【求める人材】
 ${F.req.value}`;
 }
-const KEYOF = {"職種名":"title","キャッチコピー":"catch","仕事内容":"body","求める人材":"req","件名":"ssubj","Airワーク本文":"sair","Indeed本文":"sind", ...Object.fromEntries([...EN, ...ES].map(e => [e[1], e[0]]))};
-const noText = () => (mode === "ens" ? ["es_why","es_body"] : mode === "en" ? ["en_sum","en_body","en_req"] : mode === "job" ? ["body","req"] : ["sair","sind"]).every(k => !F[k].value.trim());
+const KEYOF = {"職種名":"title","キャッチコピー":"catch","仕事内容":"body","求める人材":"req","件名":"ssubj","Airワーク本文":"sair","Indeed本文":"sind", ...Object.fromEntries([...EN, ...DD.slice(1)].map(e => [e[1], e[0]]))};
+// 「スカウト理由」はdodaにもある欄名なので、エンのスカウトを開いているときだけこちらを使う
+const fieldKey = f => (mode === "ens" && ES.find(e => e[1] === f)?.[0]) || KEYOF[f];
+const noText = () => (mode === "ens" ? ["es_why","es_body"] : mode === "doda" ? ["dd_reason","dd_body"] : mode === "en" ? ["en_sum","en_body","en_req"] : mode === "job" ? ["body","req"] : ["sair","sind"]).every(k => !F[k].value.trim());
 const ERR = {not_granted:"AIの利用が許可されていないため、提案は使えません。", sampling_disabled:"このアカウントではAIの提案が使えません。", rate_limited:"少し時間をおいてから、もう一度押してください。", invalid_json:"提案をうまく受け取れませんでした。もう一度押してください。", session_expired:"ログインし直してから、もう一度押してください。", refused:"この原稿では提案を出せませんでした。"};
 
 $("aiBtn").onclick = async () => {
@@ -1160,7 +1295,7 @@ $("aiBtn").onclick = async () => {
   $("aiStatus").textContent = "提案を考えています（30秒〜1分ほど）…";
   try {
     const list = await sample.json(buildPrompt(), {signal: ctl.signal, cache: false});
-    const arr = Array.isArray(list) ? list.filter(p => p && KEYOF[p.field] && typeof p.before === "string" && typeof p.after === "string") : [];
+    const arr = Array.isArray(list) ? list.filter(p => p && fieldKey(p.field) && typeof p.before === "string" && typeof p.after === "string") : [];
     if (!arr.length){ $("aiStatus").textContent = "大きく直すところは見つかりませんでした。"; return; }
     $("aiStatus").textContent = `${arr.length}件の提案があります。使うものだけ「反映」してください。`;
     renderProps(arr);
@@ -1185,7 +1320,7 @@ $("gptBtn").onclick = async ev => {
 function renderProps(arr){
   $("props").innerHTML = "";
   arr.forEach(p => {
-    const k = KEYOF[p.field];
+    const k = fieldKey(p.field);
     const found = F[k].value.includes(p.before);
     const d = document.createElement("div"); d.className = "prop";
     d.innerHTML = `<div class="fld">${esc(p.field)}</div><div class="b"></div><div class="a"></div><div class="why"></div>
