@@ -10,6 +10,7 @@
   --phone:#1f2430; --screen:#ffffff; --screen-ink:#222;
   --f-disp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
   --f-body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-en:"ヒラギノ角ゴ Pro W3","Hiragino Kaku Gothic Pro","Hiragino Sans","Noto Sans JP",sans-serif;
   --f-phone:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -175,6 +176,42 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
 .lst .l-foot b{font-weight:800}
 .lst .l-foot .ago{margin-left:auto;color:#767676}
 .lst .l-ghost{height:60px;background:#fff;border:1px solid #e4e2e0;border-radius:18px;margin:10px;opacity:.6}
+/* エン転職ダイレクト（2026-12-23 管理画面「求人情報のプレビュー」スマートフォン表示を採寸：幅375・本文331px。概要15px／仕事内容・交通・給与14px／その他13px） */
+.screen.en{width:max-content;max-width:calc(100vw - 54px);background:#d2f0fc;color:rgba(0,0,0,.85);font-family:var(--f-en);line-height:1.6;scrollbar-width:thin}
+.en .e-in{width:375px;position:relative}
+.en .e-secret{height:64px;background:#fccf45;color:#fff;text-align:center;font-weight:700;font-size:12px;line-height:16px;padding-top:13px;position:relative}
+.en .e-secret b{display:block;width:116px;margin:0 auto 5px;background:#fff;color:#f60;font-size:10px;line-height:18px;border-radius:2px}
+.en .e-secret u{text-decoration:none;border-bottom:3px solid #fff}
+.en .e-secret::after{content:"";position:absolute;left:181px;top:64px;border:7px solid transparent;border-top:9px solid #f5a623;border-bottom:0}
+.en .e-co{height:70px;background:#00c1ff;padding:20px 20px 0;display:flex;gap:10px}
+.en .e-co i{width:50px;height:50px;border-radius:50%;background:#fff;color:#bbb;display:grid;place-items:center;flex:none;position:relative}
+.en .e-co i svg{width:38px;height:32px}
+.en .e-co span{height:50px;display:flex;align-items:center;color:#fff;font-weight:700;font-size:15px;line-height:19.5px}
+.en .e-grad{background:linear-gradient(#00c1ff 0%,#d2f0fc 180px);padding:13px 7px 16px}
+.en .e-card{background:#fff;border-radius:8px;border-bottom:1px solid #ddd;padding:21px 15px 65px}
+.en .e-title{font-weight:700;font-size:18px;line-height:25.2px;width:331px;overflow-wrap:anywhere}
+.en .e-unit{padding:15px 0}
+.en .e-h{display:flex;align-items:center;gap:5px;height:42px;font-weight:700;font-size:18px;color:#222;margin-bottom:10px}
+.en .e-h svg{width:30px;height:30px;flex:none}
+.en .e-m{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px;line-height:13px;color:#666;margin:27px 0 13px}
+.en .e-m svg{width:13px;height:15px}
+.en .wline{white-space:nowrap;min-height:0}
+.en .t15{font-size:15px;line-height:24px;font-weight:700;margin-bottom:10px}
+.en .t14{font-size:14px;line-height:22.4px}
+.en .t13{font-size:13px;line-height:20.8px}
+.en .wline.bad{background:#fde3e1;box-shadow:inset 3px 0 0 #c9302c}
+.en .wline.warn{background:#fff2c9;box-shadow:inset 3px 0 0 #a86b00}
+.en .e-apply{background:#fff;border-radius:8px;margin-top:15px;padding-bottom:16px}
+.en .e-apply .h{height:44px;line-height:44px;background:#00c1ff;border-radius:8px 8px 0 0;color:#fff;font-weight:700;font-size:16px;letter-spacing:.18em;text-align:center}
+.en .e-apply .l{font-weight:700;font-size:18px;height:32px;line-height:21.6px;margin:15px 15px 0;padding-top:5px}
+.en .e-apply .c{margin:0 15px 30px}
+.en .e-btn{margin:10px 10px 0;height:52px;line-height:52px;border-radius:8px;text-align:center;color:#fff;font-weight:700;font-size:16px;background:#ff424a}
+.en .e-btn.g{background:#2fd077}
+@media (max-width:430px){.en .e-in{zoom:.85}}
+.en-meas{position:absolute;left:-9999px;top:0;width:331px;visibility:hidden;font-family:var(--f-en);word-break:break-all;white-space:pre-line}
+.en-meas.b{font-weight:700}
+#enFields textarea{min-height:84px}
+#enFields #f-en_body{min-height:380px} #enFields #f-en_req{min-height:170px}
 /* Airワーク採用ページ風 */
 .a-head{padding:14px;background:var(--accent-soft)}
 .a-head .co{font-size:12px;color:var(--sub);margin-bottom:6px}
@@ -216,10 +253,11 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
     <div class="modes" role="tablist" aria-label="作るもの">
       <button role="tab" id="mode-job" aria-selected="true" type="button">求人原稿</button>
       <button role="tab" id="mode-scout" aria-selected="false" type="button">スカウト文面</button>
+      <button role="tab" id="mode-en" aria-selected="false" type="button">エンダイレクト 原稿</button>
     </div>
   </div>
   <div class="ctrl">
-    <label for="wsel">スマホ1行の文字数</label>
+    <label for="wsel" id="wselLab">スマホ1行の文字数</label>
     <select id="wsel"><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option selected>26</option></select>
     <button class="btn" id="clearBtn" type="button">すべて消す</button>
   </div>
@@ -255,6 +293,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <textarea id="f-req" spellcheck="false"></textarea>
     </div>
     </div>
+    <div id="enFields" hidden></div>
     <div id="scoutFields" hidden>
     <div class="extra-grid">
       <div class="field"><label for="f-sco">会社名</label><input id="f-sco" type="text" autocomplete="off"></div>
@@ -283,12 +322,14 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <button role="tab" id="tab-air" aria-selected="false" type="button">Airワーク</button>
       <button role="tab" id="tab-sair" aria-selected="false" type="button">Airワーク スカウト</button>
       <button role="tab" id="tab-sind" aria-selected="false" type="button">Indeed スカウト</button>
+      <button role="tab" id="tab-en" aria-selected="false" type="button">エン転職ダイレクト</button>
     </div>
     <div class="phone"><div class="screen" id="screen"></div></div>
     <div class="legend">
       <span><i class="sw" style="background:var(--bad)"></i>1〜3字だけ次の行に落ちる</span>
       <span><i class="sw" style="background:var(--warn)"></i>折り返す箇条書き</span>
-      <span>折り返しは1行<b id="wlab">26</b>字で再現（iPhoneのIndeedアプリ＝26字）</span>
+      <span id="legW">折り返しは1行<b id="wlab">26</b>字で再現（iPhoneのIndeedアプリ＝26字）</span>
+      <span id="legEn" hidden>管理画面のプレビュー（スマートフォン表示）と同じ文字サイズ・幅で折り返します。1行の目安：概要22字／仕事内容・給与23字／応募資格など25字</span>
     </div>
   </section>
 
@@ -315,8 +356,20 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind")};
-const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ"};
+/* エン転職ダイレクトの入力欄：[キー, 欄の名前, 上限, 必須, プレビューの文字サイズ]。上限は管理画面の求人作成ページの表示どおり */
+const EN = [
+  ["en_title","求人タイトル",50,1,18],["en_sum","概要",85,1,15],["en_body","具体的な仕事内容",1500,0,14],["en_req","応募資格",450,1,13],
+  ["en_loc","勤務地詳細",1500,1,14],["en_acc","交通",1500,0,14],["en_time","勤務時間",500,1,13],["en_type","雇用形態",0,1,13],["en_term","雇用期間",500,0,14],
+  ["en_pay","給与",500,1,14],["en_ex1","年収例①",250,0,14],["en_ex2","年収例②",250,0,14],["en_ex3","年収例③",250,0,14],
+  ["en_raise","昇給",100,0,13],["en_bonus","賞与",100,0,13],["en_wel","福利厚生・待遇",1000,0,13],["en_hol","休日休暇",500,0,13],
+  ["en_how","応募方法",500,1,13],["en_flow","入社までの流れ",2000,1,13],["en_tel","連絡先",700,1,13]];
+const EN_INPUT = ["en_title","en_type"];
+const enLen = s => Array.from(s.replace(/\n/g, "")).length; // エンの管理画面は改行を字数に数えない（2026-12-23 実物の原稿で確認）
+$("enFields").innerHTML = `<div class="field"><label for="f-en_co">会社名</label><input id="f-en_co" type="text" autocomplete="off"></div>` + EN.map(([k, n, max, req]) => `<div class="field">
+  <div class="field-head"><label for="f-${k}">${n}${req ? "（必須）" : ""}</label><span class="count" id="c-${k}"></span></div>
+  ${EN_INPUT.includes(k) ? `<input id="f-${k}" type="text" autocomplete="off">` : `<textarea id="f-${k}" spellcheck="false"></textarea>`}</div>`).join("");
+const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind"), en_co:$("f-en_co"), ...Object.fromEntries(EN.map(e => [e[0], $("f-" + e[0])]))};
+const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ", ...Object.fromEntries(EN.map(e => [e[0], e[1]]))};
 // スカウトの上限：Airワークの件名は30字目安（画面は100字まで入る）、本文は約500字を超えると送信できない（画面の表示は2000字）。Indeedの自動アプローチは300字
 const SUBJ_MAX = 30, SAIR_MAX = 500, SIND_MAX = 300;
 const CATCH_MAX = 30; // Airワークのキャッチコピーは30字を超えると保存できない
@@ -390,7 +443,32 @@ const SAMPLE = {
 
 「体を動かす仕事がしたい」
 そんな方にぴったりのお仕事です。
-ご応募お待ちしております。`
+ご応募お待ちしております。`,
+  en_co:"見本フィットネス株式会社（架空）",
+  en_title:"パーソナルトレーナー（未経験歓迎）◆研修3ヶ月／週2日休み",
+  en_sum:"24時間ジムで、会員さまのトレーニングをサポートするお仕事です。研修3ヶ月で基礎から学べます。",
+  en_body:`三軒茶屋で24時間ジムを運営しています。
+会員数は開業から2年で800名を超えました。
+
+【お任せする仕事】
+・トレーニングのサポート
+・マシンの使い方の説明
+・パーソナルトレーニング
+
+【入社後の流れ】
+先輩トレーナーがマンツーマンで教えます！
+研修は3ヶ月あり、基礎から学べます。
+
+【働く環境】
+・週2日休み
+・残業ほぼなし
+・資格の取得を会社が全額サポート`,
+  en_req:`＜未経験歓迎＞
+・体を動かすことが好きな方
+・人と話すことが好きな方`,
+  en_loc:"東京都世田谷区", en_acc:"三軒茶屋駅から徒歩3分", en_time:"9:00〜18:00（休憩60分）", en_type:"正社員", en_term:"",
+  en_pay:"月給25万円〜32万円\n※経験に応じて決定します", en_ex1:"", en_ex2:"", en_ex3:"", en_raise:"", en_bonus:"",
+  en_wel:"資格取得サポート", en_hol:"週2日休み", en_how:"", en_flow:"", en_tel:""
 };
 
 /* ---------- 文字幅とスマホの折り返し（genkou_check.py と同じ考え方） ---------- */
@@ -405,7 +483,28 @@ function cw(ch){
 }
 const width = s => Array.from(s).reduce((a, ch) => a + cw(ch), 0);
 const KINSOKU = "、。，．・：；？！゛゜ヽヾゝゞ々ー）」』】〕〉》”’!?)]}%";
+/* エンダイレクトは字数でなく、実物と同じ文字サイズ・幅（331px）でブラウザに折り返させて、行の切れ目を読む */
+let enPx = 0; const enCache = new Map();
+const enMeas = document.body.appendChild(Object.assign(document.createElement("div"), {className:"en-meas"}));
+function enWrap(line){
+  const key = enPx + "|" + line; if (enCache.has(key)) return enCache.get(key);
+  enMeas.classList.toggle("b", enPx === 15 || enPx === 18); enMeas.style.fontSize = enPx + "px"; enMeas.textContent = line;
+  const n = enMeas.firstChild, out = [];
+  if (!n) return [""];
+  const rg = document.createRange(); let cur = "", top = null, i = 0;
+  for (const ch of line){
+    rg.setStart(n, i); rg.setEnd(n, i += ch.length);
+    const r = rg.getClientRects()[0];
+    if (r && r.width){ if (top !== null && r.top - top > enPx * .7){ out.push(cur); cur = ""; } if (top === null || r.top - top > enPx * .7) top = r.top; }
+    cur += ch;
+  }
+  out.push(cur);
+  if (enCache.size > 3000) enCache.clear();
+  enCache.set(key, out); return out;
+}
+function withEn(px, fn){ const w = W; enPx = px; W = Math.floor(331 / px); try { return fn(); } finally { enPx = 0; W = w; } }
 function wrap(line){
+  if (enPx) return enWrap(line);
   const out = []; let cur = "", cwid = 0;
   for (const ch of Array.from(line)){
     const c = cw(ch);
@@ -472,12 +571,12 @@ function checkBlock(key, text, out){
       out.push({lv:"bad", key, line:i, msg:`「${last}」だけが次の行に落ちます`, fix:`あと${cut}字短くすると${vis.length - 1}行に収まります。言葉を削るか、意味の切れ目で文を分けます`});
     }
     if (vis.length > 1 && isBullet(ln)){
-      out.push({lv:"warn", key, line:i, msg:`箇条書きが${W}字を超えて折り返します（${Math.ceil(w)}字）`, fix:`${Math.ceil(w - W)}字削って1行に収めます`});
+      out.push({lv:"warn", key, line:i, msg:`箇条書きが${W}字を超えて折り返します（${Math.ceil(w)}字）`, fix:`${Math.max(1, Math.ceil(w - W))}字削って1行に収めます`});
     } else if (/^\s*＼/.test(ln) && vis.length > 1){
       out.push({lv:"warn", key, line:i, msg:`冒頭の見出しが${W}字を超えて折り返します（${Math.ceil(w)}字）`, fix:`✨を外すか言葉を削って${W}字以内にします`});
     }
     const next = lines[i + 1];
-    if (next && next.trim() && !isBullet(ln) && !isHeading(ln) && !isBullet(next) && !isHeading(next) && /[、ぁ-んァ-ヶ一-龠]$/.test(ln.trim())){
+    if (next && next.trim() && !/^\s*[↓→⇩]/.test(next) && !isBullet(ln) && !isHeading(ln) && !isBullet(next) && !isHeading(next) && /[、ぁ-んァ-ヶ一-龠]$/.test(ln.trim())){
       out.push({lv:"warn", key, line:i, msg:"文の途中で改行しているようです", fix:"1文は1行にして、段落は空行で分けます。長いなら改行でなく文を短くします"});
     }
   });
@@ -544,11 +643,22 @@ function checkBlock(key, text, out){
 function runChecks(){
   const out = [];
   if (mode === "scout") return scoutChecks(out);
+  if (mode === "en") return enChecks(out);
   const t = F.title.value, c = F.catch.value;
   for (const w of TITLE_BANNED) if (t.includes(w)) out.push({lv:"bad", key:"title", line:0, msg:`職種名に「${w}」は入れられません`, fix:"待遇や条件はキャッチコピーか本文で伝えます"});
   if (len(c) > CATCH_MAX) out.push({lv:"bad", key:"catch", line:0, msg:`キャッチコピーが${len(c)}字です`, fix:`Airワークは${CATCH_MAX}字を超えると保存できません。${len(c) - CATCH_MAX}字削ります`});
   checkBlock("body", F.body.value, out);
   checkBlock("req", F.req.value, out);
+  return out;
+}
+function enChecks(out){
+  const empty = EN.filter(([k,,, req]) => req && !F[k].value.trim()).map(e => e[1]);
+  for (const [k, n, max,, px] of EN){
+    const v = F[k].value;
+    if (max && enLen(v) > max) out.push({lv:"bad", key:k, line:-1, msg:`${n}が${enLen(v)}字です（上限${max}字）`, fix:`${enLen(v) - max}字削ります`});
+    if (v.trim() && !EN_INPUT.includes(k)) withEn(px, () => checkBlock(k, v, out));
+  }
+  if (empty.length) out.push({lv:"info", key:EN.find(e => e[1] === empty[0])[0], line:-1, msg:`必須の欄が空です：${empty.join("・")}`, fix:"エンの管理画面では必須の欄です"});
   return out;
 }
 function scoutChecks(out){
@@ -574,12 +684,14 @@ function counts(){
   const set = (id, k, max) => {
     const v = F[k].value, n = len(v), ns = lenNoSpace(v);
     let h = `<span><b>${fmt(ns)}</b>字</span>`;
-    if (k === "body" || k === "req" || k === "sair" || k === "sind") h += `<span>改行・空白込み ${fmt(n)}字</span><span>${v ? v.split("\n").length : 0}行</span>`;
-    if (max) h += `<span class="${n > max ? "over" : ""}">上限 ${max}字</span>`;
+    if (k.startsWith("en_")) h = `<span class="${max && enLen(v) > max ? "over" : ""}"><b>${fmt(enLen(v))}</b>${max ? ` / ${fmt(max)}` : ""}字</span>`;
+    else if (k === "body" || k === "req" || k === "sair" || k === "sind") h += `<span>改行・空白込み ${fmt(n)}字</span><span>${v ? v.split("\n").length : 0}行</span>`;
+    if (max && !k.startsWith("en_")) h += `<span class="${n > max ? "over" : ""}">上限 ${max}字</span>`;
     $(id).innerHTML = h;
   };
   set("c-title", "title"); set("c-catch", "catch", CATCH_MAX); set("c-body", "body"); set("c-req", "req");
   set("c-ssubj", "ssubj", SUBJ_MAX); set("c-sair", "sair", SAIR_MAX); set("c-sind", "sind", SIND_MAX);
+  for (const [k,, max] of EN) if (max) set("c-" + k, k, max);
 }
 
 /* ---------- プレビュー ---------- */
@@ -600,6 +712,46 @@ function snippet(text){
   const first = text.split("\n").filter(l => l.trim()).slice(0, 3).join(" ");
   return esc(Array.from(first).slice(0, 60).join("")) + (len(first) > 60 ? "…" : "");
 }
+const EI = (() => {
+  const c = d => `<svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#00c1ff" stroke="none"/>${d}</svg>`;
+  const g = d => `<svg viewBox="0 0 13 15" fill="none" stroke="#666" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  return {
+    job:c('<rect x="7" y="10.5" width="16" height="11" rx="1.5"/><path d="M12 10.5V8h6v2.500M11 10.500v11M19 10.500v11"/>'),
+    cap:c('<path d="M9 7h12v16.500l-6-5-6 5z"/>'),
+    area:c('<path d="M15 24c-4-4.500-7.500-7.500-7.500-11.500a7.500 7.500 0 0 1 15 0C22.500 16.500 19 19.500 15 24z"/><circle cx="15" cy="12.800" r="2.500"/>'),
+    time:c('<circle cx="15" cy="15" r="9.500"/><path d="M15 10v5l-2.500 3.500"/>'),
+    user:c('<circle cx="15" cy="11" r="4"/><path d="M7.500 23c.6-4 3.500-6 7.500-6s6.900 2 7.500 6"/>'),
+    yen:c('<circle cx="15" cy="15" r="9.500"/><path d="M12 10.500l3 4 3-4M15 14.500v5.500M12.300 15h5.400M12.300 17.500h5.400"/>'),
+    leaf:c('<path d="M9.500 23c-.5-3 .5-6 3.500-8.500M10 19.500C3.500 11 14 8 23.500 7c0 9-5 14.500-13.500 12.500z"/>'),
+    hat:c('<path d="M10 18c0-5 1.500-7.500 5-7.500s5 2.500 5 7.500M10 16.500C3 17.500 4 21 15 21s12-3.500 5-4.500"/>'),
+    train:g('<rect x="1.500" y="2.500" width="10" height="9" rx="2"/><path d="M4.500 1h4M1.500 7h10M3 14l1.200-2.500M10 14l-1.200-2.500M4 9.300h.1M9 9.300h.1"/>'),
+    cal:g('<rect x="1" y="2.500" width="11" height="11" rx="1.500"/><path d="M1 5.500h11M4 1v2.500M9 1v2.500"/>'),
+    yenS:g('<circle cx="6.500" cy="7.500" r="5.500"/><path d="M4.700 5l1.800 2.300L8.300 5M6.500 7.300v3M5 8h3"/>')
+  };
+})();
+function renderEn(box){
+  const v = k => F[k].value.trim(), px = Object.fromEntries(EN.map(e => [e[0], e[4]]));
+  const t = k => v(k) ? `<div class="t${px[k]}">${withEn(px[k], () => renderText(F[k].value.replace(/\s+$/, "")))}</div>` : "";
+  const unit = (ic, h, body) => `<div class="e-unit"><div class="e-h">${EI[ic]}<span>${h}</span></div>${body}</div>`;
+  const opt = (ic, h, k) => v(k) ? unit(ic, h, t(k)) : "";
+  const sub = (ic, h, body) => body ? `<div class="e-m">${EI[ic]}<span>${h}</span></div>${body}` : "";
+  const how = (h, k) => `<div class="l">${h}</div><div class="c">${t(k)}</div>`;
+  box.innerHTML = `<div class="e-in">
+    <div class="e-secret"><b>シークレットスカウト</b>あなただけに公開された <u>非公開求人</u> です</div>
+    <div class="e-co"><i><svg viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><rect x="1.500" y="1.500" width="35" height="29"/><circle cx="10" cy="10" r="3"/><path d="M2 27l10-9 6 5 9-11 9 9"/></svg></i><span>${val("en_co","会社名")}</span></div>
+    <div class="e-grad"><div class="e-card">
+      <div class="e-title">${val("en_title","求人タイトル")}</div>
+      ${unit("job","仕事内容", t("en_sum") + t("en_body"))}
+      ${unit("cap","応募資格", t("en_req"))}
+      ${unit("area","勤務地・交通", t("en_loc") + sub("train","交通", t("en_acc")))}
+      ${unit("time","勤務時間", t("en_time"))}
+      ${unit("user","雇用形態", t("en_type") + sub("cal","雇用期間", t("en_term")))}
+      ${unit("yen","給与", t("en_pay") + sub("yenS","年収例", t("en_ex1") + t("en_ex2") + t("en_ex3")))}
+      ${opt("yen","昇給","en_raise")}${opt("yen","賞与","en_bonus")}${opt("leaf","福利厚生","en_wel")}${opt("hat","休日休暇","en_hol")}
+    </div>
+    <div class="e-apply"><div class="h">応募方法</div>${how("応募方法","en_how")}${how("入社までの流れ","en_flow")}${how("連絡先","en_tel")}</div>
+    <div class="e-btn">応募ページ</div><div class="e-btn g">気になる</div></div></div>`;
+}
 function renderPreview(){
   const box = $("screen"), W2 = `width:${W}em`;
   box.style.setProperty("--w", W + 1.9);
@@ -607,6 +759,8 @@ function renderPreview(){
   box.classList.toggle("ind", media === "indeed");
   box.classList.toggle("lst", media === "list");
   box.classList.toggle("sc", media === "sair" || media === "sind");
+  box.classList.toggle("en", media === "en");
+  if (media === "en") return renderEn(box);
   const coRaw = F.sco.value.trim() || F.co.value.trim();
   const co = esc(coRaw || "会社名"), coInit = esc(Array.from(coRaw.replace(/株式会社|有限会社|合同会社|[（(].*$/g, "").trim() || "社")[0]);
   const jobCard = btn => `<div class="s-job"><b>${esc(F.stitle.value.trim() || F.title.value.trim() || "職種名")}</b><span>${co}</span><span class="s-btn">${btn}</span></div>`;
@@ -700,6 +854,7 @@ function renderIssues(){
   const is = runChecks(); lastIssues = is;
   const n = lv => is.filter(i => i.lv === lv).length;
   if (mode === "scout") $("c-total").innerHTML = `Airワーク <b>${fmt(len(F.sair.value))}</b>字／Indeed <b>${fmt(len(F.sind.value))}</b>字`;
+  else if (mode === "en") $("c-total").innerHTML = `具体的な仕事内容 <b>${fmt(enLen(F.en_body.value))}</b>字`;
   else $("c-total").innerHTML = `仕事内容＋求める人材 <b>${fmt(lenNoSpace(F.body.value) + lenNoSpace(F.req.value))}</b>字`;
   $("summary").innerHTML = is.length
     ? `<span class="pill bad">直したほうがいい ${n("bad")}</span><span class="pill warn">読みにくい ${n("warn")}</span><span class="pill info">言葉・重複 ${n("info")}</span>`
@@ -707,7 +862,7 @@ function renderIssues(){
   const order = {bad:0, warn:1, info:2};
   const sorted = is.map((x, i) => ({...x, i})).sort((a, b) => order[a.lv] - order[b.lv] || (a.key > b.key ? 1 : a.key < b.key ? -1 : a.line - b.line));
   $("issues").innerHTML = sorted.map(x => `<li class="issue ${x.lv}" tabindex="0" data-k="${x.key}" data-l="${x.line}">
-      <div class="where">${NAMES[x.key]}${x.line >= 0 && ["body","req","sair","sind"].includes(x.key) ? `・${x.line + 1}行目` : ""}</div>
+      <div class="where">${NAMES[x.key]}${x.line >= 0 && F[x.key].tagName === "TEXTAREA" ? `・${x.line + 1}行目` : ""}</div>
       <div>${esc(x.msg)}</div><div class="fix">${esc(x.fix)}</div></li>`).join("");
 }
 $("issues").addEventListener("click", e => jump(e.target.closest(".issue")));
@@ -737,36 +892,40 @@ function onInput(){ $("sampleNote").hidden = true; clearTimeout(timer); timer = 
 Object.values(F).forEach(el => el.addEventListener("input", onInput));
 function fill(d){ for (const k in F) F[k].value = d[k] || ""; update(); }
 function clearAll(){
-  const keys = mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
+  const keys = mode === "en" ? ["en_co", ...EN.map(e => e[0])] : mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
   const d = Object.fromEntries(Object.entries(F).map(([k, el]) => [k, keys.includes(k) ? "" : el.value]));
-  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; F.title.focus(); }
+  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; (mode === "en" ? F.en_title : F.title).focus(); }
 $("clearBtn").onclick = clearAll; $("clearBtn2").onclick = clearAll;
 $("wsel").onchange = e => { W = +e.target.value; $("wlab").textContent = W; update(); };
-function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
+function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind","en"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
 function setMode(m){
   mode = m;
-  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout");
-  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout";
+  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout"); $("mode-en").setAttribute("aria-selected", m === "en");
+  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout"; $("enFields").hidden = m !== "en";
+  $("tab-en").hidden = m !== "en"; $("wselLab").hidden = $("wsel").hidden = $("legW").hidden = m === "en"; $("legEn").hidden = m !== "en";
+  $("props").innerHTML = ""; $("aiStatus").textContent = ""; $("gptText").hidden = true;
   for (const t of ["list","indeed","air"]) $("tab-"+t).hidden = m !== "job";
   for (const t of ["sair","sind"]) $("tab-"+t).hidden = m !== "scout";
-  $("pgTitle").textContent = m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
-  $("pgLead").textContent = m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
-  $("sampleNote").querySelector("span").textContent = m === "job" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
+  $("pgTitle").textContent = m === "en" ? "エンダイレクト 原稿プレビュー" : m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
+  $("pgLead").textContent = m === "en" ? "原稿を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
+  $("sampleNote").querySelector("span").textContent = m !== "scout" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
   try { localStorage.setItem(KEY + "-mode", m); } catch(e){}
-  setTab(m === "job" ? "list" : "sair");
+  setTab(m === "en" ? "en" : m === "job" ? "list" : "sair");
   renderIssues();
 }
-$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout");
+$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout"); $("mode-en").onclick = () => setMode("en");
 $("tab-list").onclick = () => setTab("list"); $("tab-indeed").onclick = () => setTab("indeed"); $("tab-air").onclick = () => setTab("air"); $("tab-sair").onclick = () => setTab("sair"); $("tab-sind").onclick = () => setTab("sind");
 
 const saved = load();
 if (saved && Object.values(saved).some(v => v)) {
   // スカウトが空のまま保存されている人には、スカウトだけ見本を入れる
   if (!["ssubj","sair","sind"].some(k => saved[k])) for (const k of ["sco","stitle","ssubj","sair","sind"]) saved[k] = SAMPLE[k];
+  if (!Object.keys(saved).some(k => k.startsWith("en_"))) for (const k in SAMPLE) if (k.startsWith("en_")) saved[k] = SAMPLE[k];
   fill(saved); $("sampleNote").hidden = true;
 } else fill(SAMPLE);
 let savedMode = "job"; try { savedMode = localStorage.getItem(KEY + "-mode") || "job"; } catch(e){}
-setMode(savedMode === "scout" ? "scout" : "job");
+setMode(["scout","en"].includes(savedMode) ? savedMode : "job");
+document.fonts?.ready.then(() => { enCache.clear(); if (mode === "en") update(); });
 
 /* ---------- AIの提案 ---------- */
 let sample = null, ctl = null;
@@ -799,6 +958,27 @@ ${issueText}
 ${F.sair.value}
 【Indeed本文】
 ${F.sind.value}`;
+  if (mode === "en"){
+    const filled = EN.filter(([k]) => F[k].value.trim());
+    return `あなたは求人原稿の編集者です。下のエン転職ダイレクトの求人原稿を、スマホで読みやすくするための修正案を出してください。
+
+守ること：
+- 事実・数字・条件・会社名・固有名詞は1つも変えない。原稿にない情報を足さない
+- スマホの1行は、概要22字／具体的な仕事内容・勤務地・給与23字／応募資格・勤務時間・福利厚生・休日25字で折り返す
+- 直すのは見やすさだけ：1〜3字だけ次の行に落ちる行／折り返す箇条書き／文の途中の改行／60字を超える長い文／「〜です。〜ます。」が3文以上続くところ／近くでの同じ言い回しのくり返し
+- 1文は1行。文の途中で改行しない。長い文は改行で割らず、文そのものを短くするか2文に分ける
+- 欄ごとの上限（改行は数えない）：${filled.filter(e => e[2]).map(e => `${e[1]}${e[2]}字`).join("／")}
+- 「〜ください」で締めない。話し言葉・キャッチコピー調・決め台詞にしない。否定の言い切り（〜ません）を増やさない
+- 普通の会社員が書く、自然な日本語にする
+
+${forGpt ? `出力：直す箇所を最大8件、効果の大きい順に「■欄の名前／元：／直し：／理由：（30字以内）」の形で並べる。前置き・まとめは書かない。最後に、提案をすべて反映した原稿の全文を、欄ごとに【】の見出しをつけて出す。直す必要がなければ「直す箇所はありません」とだけ書く。` : `出力：JSON配列だけを返す。最大8件。[{"field":"具体的な仕事内容","before":"原稿の中の行をそのまま","after":"直した後","reason":"30字以内"}] field は下の原稿の【】の名前のどれか。before は1字も変えずに写す。直す必要がなければ [] を返す。`}
+
+自動チェックで見つかった点：
+${issueText}
+
+原稿：
+${filled.map(([k, n]) => `【${n}】\n${F[k].value}`).join("\n")}`;
+  }
   return `あなたは求人原稿の編集者です。下の求人原稿を、スマホ（1行${W}字で折り返す）で読みやすくするための修正案を出してください。
 
 守ること：
@@ -832,12 +1012,13 @@ ${F.body.value}
 【求める人材】
 ${F.req.value}`;
 }
-const KEYOF = {"職種名":"title","キャッチコピー":"catch","仕事内容":"body","求める人材":"req","件名":"ssubj","Airワーク本文":"sair","Indeed本文":"sind"};
+const KEYOF = {"職種名":"title","キャッチコピー":"catch","仕事内容":"body","求める人材":"req","件名":"ssubj","Airワーク本文":"sair","Indeed本文":"sind", ...Object.fromEntries(EN.map(e => [e[1], e[0]]))};
+const noText = () => (mode === "en" ? ["en_sum","en_body","en_req"] : mode === "job" ? ["body","req"] : ["sair","sind"]).every(k => !F[k].value.trim());
 const ERR = {not_granted:"AIの利用が許可されていないため、提案は使えません。", sampling_disabled:"このアカウントではAIの提案が使えません。", rate_limited:"少し時間をおいてから、もう一度押してください。", invalid_json:"提案をうまく受け取れませんでした。もう一度押してください。", session_expired:"ログインし直してから、もう一度押してください。", refused:"この原稿では提案を出せませんでした。"};
 
 $("aiBtn").onclick = async () => {
   if (!sample) return;
-  if (mode === "job" ? !F.body.value.trim() && !F.req.value.trim() : !F.sair.value.trim() && !F.sind.value.trim()){ $("aiStatus").textContent = "仕事内容か求める人材を入れてから押してください。"; return; }
+  if (noText()){ $("aiStatus").textContent = "仕事内容か求める人材を入れてから押してください。"; return; }
   ctl = new AbortController();
   let off = false;
   $("aiBtn").disabled = true; $("aiStop").hidden = false; $("props").innerHTML = "";
@@ -859,7 +1040,7 @@ $("aiBtn").onclick = async () => {
 $("aiStop").onclick = () => ctl?.abort();
 $("gptBtn").onclick = async ev => {
   const b = ev.currentTarget, t = $("gptText");
-  if (mode === "job" ? !F.body.value.trim() && !F.req.value.trim() : !F.sair.value.trim() && !F.sind.value.trim()){ b.textContent = "先に原稿を入れてください"; setTimeout(() => b.textContent = "ChatGPT用の依頼文をコピー", 2000); return; }
+  if (noText()){ b.textContent = "先に原稿を入れてください"; setTimeout(() => b.textContent = "ChatGPT用の依頼文をコピー", 2000); return; }
   t.value = buildPrompt(true);
   try { await navigator.clipboard.writeText(t.value); t.hidden = true; b.textContent = "コピーしました。ChatGPTに貼ってください"; }
   catch(e){ t.hidden = false; t.focus(); t.select(); b.textContent = "下の文を選択しました（⌘Cでコピー）"; }
