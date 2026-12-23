@@ -269,8 +269,41 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
 .am .m-job .c{padding:20px 15px;font-size:12px;line-height:1.45}
 .am .m-job .c b{display:block;font-size:14px;letter-spacing:.05em;margin-bottom:6px}
 @media (max-width:430px){.am .m-in{zoom:.85}}
+/* リクルートダイレクトスカウト：求職者向けスマホサイトのスカウト詳細・受信一覧と同じ文字サイズ・余白 */
+.screen.rd{width:max-content;max-width:calc(100vw - 54px);background:#f4f5ff;color:#394862;scrollbar-width:thin}
+.screen.rd,.en-meas.rd{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo UI",sans-serif;font-weight:300}
+.en-meas.rd{word-break:break-all;overflow-wrap:anywhere}
+.en-meas.rd.b{font-weight:700}
+.rd .r-in{width:375px;line-height:1.5;word-break:break-all}
+.rd .r-one{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd .r-bar{display:flex;align-items:center;height:48px;padding:0 12px 0 8px;background:#fff;box-shadow:0 0 12px rgb(17 16 183/8%);position:relative}
+.rd .r-bar svg{width:20px;height:20px;margin:0 12px;flex:none}
+.rd .r-bar b{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:700;margin-right:52px}
+.rd .r-job{display:flex;gap:8px;align-items:center;padding:12px 20px;background:#fff;border-radius:0 0 12px 12px;border-top:1px solid #e8e6eb}
+.rd .r-job>div{flex:1;min-width:0}
+.rd .r-job b{display:block;font-size:14px;font-weight:700}
+.rd .r-job span{display:block;font-size:11px}
+.rd .r-job svg{width:16px;height:16px;flex:none;color:#7c84ff}
+.rd .r-page{display:flex;flex-direction:column;gap:16px;padding:16px 12px 30px}
+.rd .r-day{text-align:center;font-size:10px;color:#7b798b}
+.rd .r-msg{display:flex;gap:8px;align-items:flex-end}
+.rd .r-msg time{flex:0 0 max-content;font-size:10px;color:#7b798b}
+.rd .r-bub{display:flex;flex-direction:column;gap:4px;padding:12px;font-size:14px;background:#fff;border-radius:0 8px 8px}
+.rd .r-bub .s{font-weight:700}
+.rd .wline{white-space:nowrap;min-height:0}
+.rd .wline.bad{background:#fde3e1;box-shadow:inset 3px 0 0 #c9302c}
+.rd .wline.warn{background:#fff2c9;box-shadow:inset 3px 0 0 #a86b00}
+.rd .r-list{padding:12px 20px 30px}
+.rd .r-card{display:flex;gap:12px;padding:12px;background:#fff;border:1px solid #fff;border-radius:12px;box-shadow:0 0 12px rgb(17 16 183/8%)}
+.rd .r-logo{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid #ebecff;border-radius:8px;font-size:14px;font-weight:700;color:#7c84ff}
+.rd .r-r{flex:1;min-width:0}
+.rd .r-n{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700}
+.rd .r-n i{margin-left:8px;font-size:10px;font-style:normal;font-weight:300;color:#50566e;white-space:nowrap}
+.rd .r-t{margin-top:4px;font-size:11px;font-weight:700;color:#50566e;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media (max-width:430px){.rd .r-in{zoom:.85}}
 #enFields textarea,#esFields textarea{min-height:84px}
-#amFields #f-am_body{min-height:380px}
+#amFields #f-am_body,#rdFields #f-rd_body{min-height:380px}
+#rdFields .extra-grid{grid-template-columns:1fr 1fr;margin-bottom:12px}
 #amFields select{width:100%;min-height:40px;padding:8px 10px;font:inherit;color:inherit;background:var(--field,#f3f4f7);border:1px solid var(--line,#d9dce3);border-radius:8px}
 #amFields .extra-grid{grid-template-columns:1fr 1fr;margin-bottom:12px}
 #esFields .extra-grid{grid-template-columns:1fr 1fr;margin-bottom:12px}
@@ -357,6 +390,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <button role="tab" id="mode-ens" aria-selected="false" type="button">エンダイレクト スカウト</button>
       <button role="tab" id="mode-doda" aria-selected="false" type="button">dodaダイレクト スカウト</button>
       <button role="tab" id="mode-ambi" aria-selected="false" type="button">AMBI スカウト</button>
+      <button role="tab" id="mode-rds" aria-selected="false" type="button">RDS スカウト</button>
     </div>
   </div>
   <div class="ctrl">
@@ -399,6 +433,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
     <div id="enFields" hidden></div>
     <div id="esFields" hidden></div>
     <div id="amFields" hidden></div>
+    <div id="rdFields" hidden></div>
     <div id="dodaFields" hidden></div>
     <div id="scoutFields" hidden>
     <div class="extra-grid">
@@ -431,6 +466,8 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <button role="tab" id="tab-en" aria-selected="false" type="button">エン転職ダイレクト</button>
       <button role="tab" id="tab-ens" aria-selected="false" type="button">エン転職ダイレクト スカウト</button>
       <button role="tab" id="tab-ambi" aria-selected="false" type="button">AMBI スカウト</button>
+      <button role="tab" id="tab-rds" aria-selected="false" type="button">スカウト詳細</button>
+      <button role="tab" id="tab-rlist" aria-selected="false" type="button">受信一覧</button>
       <button role="tab" id="tab-dmail" aria-selected="false" type="button">doda お知らせメール</button>
       <button role="tab" id="tab-doffer" aria-selected="false" type="button">doda オファー詳細</button>
     </div>
@@ -504,8 +541,17 @@ $("amFields").innerHTML = `<div class="extra-grid">${AM_INFO.map(([k, n]) => `<d
   <div class="field"><label for="f-am_kind">スカウトの種類</label><select id="f-am_kind"><option value="">プラチナスカウト</option><option value="n">通常スカウト</option></select></div>` + AM.map(([k, n]) => `<div class="field">
   <div class="field-head"><label for="f-${k}">${n}</label><span class="count" id="c-${k}"></span></div>
   ${k === "am_subj" ? `<input id="f-${k}" type="text" autocomplete="off">` : `<textarea id="f-${k}" spellcheck="false"></textarea><p class="sc-note" style="margin:0">{NAME}は会員番号、{COMPANY}は直近の在籍企業名、{SITE}は利用サイト名に置き換わります。</p>`}</div>`).join("");
-const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind"), en_co:$("f-en_co"), ...Object.fromEntries(EN.map(e => [e[0], $("f-" + e[0])])), dd_co:$("f-dd_co"), ...Object.fromEntries([...DD, ...ES, ...ES_INFO, ...AM, ...AM_INFO, ["am_kind"]].map(e => [e[0], $("f-" + e[0])]))};
-const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ", ...Object.fromEntries([...EN, ...DD, ...ES, ...AM].map(e => [e[0], e[1]]))};
+/* リクルートダイレクトスカウト（RDS）の入力欄：[キー, 欄の名前, 上限, 文字サイズ, 太字]。上限は送信画面の表示どおり。改行も1字に数える */
+const RD = [["rd_subj","件名",70,14,1],["rd_body","本文",4000,14,0]];
+const RD_INFO = [["rd_co","会社名"],["rd_title","添付する求人票のタイトル"]];
+const RD_W = 290; // 吹き出しの中の幅。右側に送信時刻が入る
+const RD_LW = 257; // 受信一覧の件名の幅。11px・2行まで
+const rdTag = s => s.replace(/\{直近の会社名\}/g, "株式会社○○");
+$("rdFields").innerHTML = `<div class="extra-grid">${RD_INFO.map(([k, n]) => `<div class="field"><label for="f-${k}">${n}</label><input id="f-${k}" type="text" autocomplete="off"></div>`).join("")}</div>` + RD.map(([k, n]) => `<div class="field">
+  <div class="field-head"><label for="f-${k}">${n}（必須）</label><span class="count" id="c-${k}"></span></div>
+  ${k === "rd_subj" ? `<input id="f-${k}" type="text" autocomplete="off"><p class="sc-note" style="margin:0">受信一覧に表示される件名は2行（約46字）までです。</p>` : `<textarea id="f-${k}" spellcheck="false"></textarea><p class="sc-note" style="margin:0">{直近の会社名}は、候補者の直近の会社名に置き換わります。改行も1字として数えます。</p>`}</div>`).join("");
+const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind"), en_co:$("f-en_co"), ...Object.fromEntries(EN.map(e => [e[0], $("f-" + e[0])])), dd_co:$("f-dd_co"), ...Object.fromEntries([...DD, ...ES, ...ES_INFO, ...AM, ...AM_INFO, ["am_kind"], ...RD, ...RD_INFO].map(e => [e[0], $("f-" + e[0])]))};
+const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ", ...Object.fromEntries([...EN, ...DD, ...ES, ...AM, ...RD].map(e => [e[0], e[1]]))};
 // スカウトの上限：Airワークの件名は30字目安（画面は100字まで入る）、本文は約500字を超えると送信できない（画面の表示は2000字）。Indeedの自動アプローチは300字
 const SUBJ_MAX = 30, SAIR_MAX = 500, SIND_MAX = 300;
 const CATCH_MAX = 30; // Airワークのキャッチコピーは30字を超えると保存できない
@@ -659,8 +705,8 @@ const KINSOKU = "、。，．・：；？！゛゜ヽヾゝゞ々ー）」』】
 let enPx = 0, enW = 331, enB = false, enLs = 0; const enCache = new Map();
 const enMeas = document.body.appendChild(Object.assign(document.createElement("div"), {className:"en-meas"}));
 function enWrap(line){
-  const am = mode === "ambi", key = enPx + "|" + enW + "|" + (am ? "am" + enLs : "") + "|" + line; if (enCache.has(key)) return enCache.get(key);
-  enMeas.classList.toggle("b", enB); enMeas.classList.toggle("am", am); enMeas.style.letterSpacing = enLs + "em"; enMeas.style.width = enW + "px"; enMeas.style.fontSize = enPx + "px"; enMeas.textContent = line;
+  const am = mode === "ambi", rd = mode === "rds", key = enPx + "|" + enW + "|" + (am ? "am" + enLs : rd ? "rd" + enB : "") + "|" + line; if (enCache.has(key)) return enCache.get(key);
+  enMeas.classList.toggle("b", enB); enMeas.classList.toggle("am", am); enMeas.classList.toggle("rd", rd); enMeas.style.letterSpacing = enLs + "em"; enMeas.style.width = enW + "px"; enMeas.style.fontSize = enPx + "px"; enMeas.textContent = line;
   const n = enMeas.firstChild, out = [];
   if (!n) return [""];
   const rg = document.createRange(); let cur = "", top = null, i = 0;
@@ -676,6 +722,7 @@ function enWrap(line){
 }
 function withPx(px, wpx, bold, fn){ const w = W; enPx = px; enW = wpx; enB = bold; W = Math.floor(wpx / px); try { return fn(); } finally { enPx = 0; W = w; } }
 const withAm = (k, fn) => { const [,,, px, b, ls] = AM.find(e => e[0] === k); enLs = ls; try { return withPx(px, amW(), !!b, fn); } finally { enLs = 0; } };
+const withRd = (k, fn) => { const [,,, px, b] = RD.find(e => e[0] === k); return withPx(px, RD_W, !!b, fn); };
 const withEn = (px, fn) => withPx(px, 331, px === 15 || px === 18, fn);
 function wrap(line){
   if (enPx) return enWrap(line);
@@ -821,6 +868,7 @@ function runChecks(){
   if (mode === "ens") return esChecks(out);
   if (mode === "doda") return ddChecks(out);
   if (mode === "ambi") return amChecks(out);
+  if (mode === "rds") return rdChecks(out);
   const t = F.title.value, c = F.catch.value;
   for (const w of TITLE_BANNED) if (t.includes(w)) out.push({lv:"bad", key:"title", line:0, msg:`職種名に「${w}」は入れられません`, fix:"待遇や条件はキャッチコピーか本文で伝えます"});
   if (len(c) > CATCH_MAX) out.push({lv:"bad", key:"catch", line:0, msg:`キャッチコピーが${len(c)}字です`, fix:`Airワークは${CATCH_MAX}字を超えると保存できません。${len(c) - CATCH_MAX}字削ります`});
@@ -909,6 +957,26 @@ function amChecks(out){
   return out;
 }
 
+function rdChecks(out){
+  for (const [k, n, max] of RD){
+    const raw = F[k].value, v = rdTag(raw);
+    if (!raw.trim()) continue;
+    if (raw.length > max) out.push({lv:"bad", key:k, line:-1, msg:`${n}が${raw.length}字です（上限${max}字）`, fix:`${raw.length - max}字削ります`});
+    const m = raw.match(/\{NAME\}|\{COMPANY\}|\{SITE\}|＠直近の[^\s、。]{0,8}/); if (m) out.push({lv:"bad", key:k, line:lineIndexOf(raw, m[0]), msg:`「${m[0]}」はほかの媒体の差し込み記号です`, fix:"RDSで会社名を差し込むときは、{直近の会社名}を使います"});
+    if (k === "rd_body"){ withRd(k, () => checkBlock(k, v, out)); scoutStyle(k, raw, out); continue; }
+    if (raw.includes("{直近の会社名}")) out.push({lv:"warn", key:k, line:0, msg:"件名に{直近の会社名}が入っています", fix:"RDSで会社名を差し込めるのは本文です"});
+    const vis = withRd(k, () => wrap(v)), last = vis[vis.length - 1];
+    if (vis.length > 1 && width(last) <= 3) out.push({lv:"bad", key:k, line:0, msg:`「${last}」だけが次の行に落ちます`, fix:`あと${Math.ceil(width(last))}字短くすると${vis.length - 1}行に収まります`});
+    const li = withPx(11, RD_LW, true, () => wrap(v));
+    if (li.length > 2) out.push({lv:"warn", key:k, line:0, msg:`受信一覧では「${li.slice(2).join("")}」が表示されません`, fix:"受信一覧に表示される件名は2行までです。大事な訴求を前半に置きます"});
+    if (/[♪！!]/.test(v)) out.push({lv:"warn", key:k, line:0, msg:"件名に！や♪が入っています", fix:"件名は「訴求A×訴求B｜条件・数字」の形で、！♪は付けません"});
+  }
+  for (const x of out) if (x.fix.startsWith("文末に「！」")) x.fix = "2文をつなぐか、文末を変えてリズムをつけます（スカウトでは！・♪を使わない）";
+  const empty = RD.filter(e => !F[e[0]].value.trim());
+  if (empty.length) out.push({lv:"info", key:empty[0][0], line:-1, msg:`必須の欄が空です：${empty.map(e => e[1]).join("・")}`, fix:"スカウトを送る前に入力します"});
+  return out;
+}
+
 /* ---------- 文字数 ---------- */
 function counts(){
   const set = (id, k, max) => {
@@ -923,6 +991,7 @@ function counts(){
   set("c-ssubj", "ssubj", SUBJ_MAX); set("c-sair", "sair", SAIR_MAX); set("c-sind", "sind", SIND_MAX);
   for (const [k,, max] of EN) if (max) set("c-" + k, k, max);
   for (const [k,, max] of ES) set("c-" + k, k, max);
+  for (const [k,, max] of RD){ const n = F[k].value.length; $("c-" + k).innerHTML = `<span class="${n > max ? "over" : ""}"><b>${fmt(n)}</b> / ${fmt(max)}字</span>`; }
   for (const [k,, max] of AM){ const n = amLen(F[k].value); $("c-" + k).innerHTML = `<span class="${n > max ? "over" : ""}"><b>${fmt(n)}</b> / ${fmt(max)}字</span>`; }
   for (const [k,, max] of DD){ const n = len(F[k].value); $("c-" + k).innerHTML = `<span class="${n > max ? "over" : ""}"><b>${fmt(n)}</b> / ${fmt(max)}字</span>`; }
 }
@@ -1037,6 +1106,18 @@ function renderAm(box){
       <div class="m-msg"><div class="m-subj">${t("am_subj")}</div><div class="m-text">${t("am_body")}</div></div>
       <div class="m-job"><div class="h">添付求人</div><div class="c"><b>${val("am_title","職種名")}</b>${val("am_co","会社名")}</div></div></div></div>`;
 }
+function renderRd(box){
+  const t = k => { const v = rdTag(F[k].value).replace(/\s+$/, ""); return v ? withRd(k, () => renderText(v)) : `<span style="color:#999">${NAMES[k]}</span>`; };
+  const init = esc(Array.from(F.rd_co.value.replace(/株式会社|有限会社|合同会社|[（(].*$/g, "").trim() || "社")[0]);
+  if (media === "rlist"){
+    box.innerHTML = `<div class="r-in"><div class="r-list"><div class="r-card"><span class="r-logo">${init}</span><div class="r-r"><div class="r-n"><span class="r-one">${val("rd_co","会社名")}</span><i>1時間前</i></div><div class="r-t">${esc(rdTag(F.rd_subj.value).trim() || "件名")}</div></div></div></div></div>`;
+    return;
+  }
+  const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  box.innerHTML = `<div class="r-in"><div class="r-bar">${sv("M15 5l-7 7 7 7")}<b class="r-one">${val("rd_co","会社名")}</b></div>
+    <div class="r-job"><div><b class="r-one">${val("rd_title","求人票のタイトル")}</b><span class="r-one">${val("rd_co","会社名")}</span></div>${sv("M9 5l7 7-7 7")}</div>
+    <div class="r-page"><div class="r-day">スカウトを送った日</div><div class="r-msg"><div class="r-bub"><div class="s">${t("rd_subj")}</div><div>${t("rd_body")}</div></div><time>12:00</time></div></div></div>`;
+}
 function renderPreview(){
   const box = $("screen"), W2 = `width:${W}em`;
   box.style.setProperty("--w", W + 1.9);
@@ -1047,6 +1128,8 @@ function renderPreview(){
   box.classList.toggle("en", media === "en" || media === "ens");
   box.classList.toggle("es", media === "ens");
   box.classList.toggle("am", media === "ambi");
+  box.classList.toggle("rd", mode === "rds");
+  if (mode === "rds"){ box.classList.remove("dd"); return renderRd(box); }
   if (media === "ens") return renderEs(box);
   if (media === "ambi"){ box.classList.remove("dd"); return renderAm(box); }
   box.classList.toggle("dd", mode === "doda");
@@ -1147,6 +1230,7 @@ function renderIssues(){
   if (mode === "scout") $("c-total").innerHTML = `Airワーク <b>${fmt(len(F.sair.value))}</b>字／Indeed <b>${fmt(len(F.sind.value))}</b>字`;
   else if (mode === "en") $("c-total").innerHTML = `具体的な仕事内容 <b>${fmt(enLen(F.en_body.value))}</b>字`;
   else if (mode === "doda") $("c-total").innerHTML = `スカウト理由 <b>${fmt(len(F.dd_reason.value))}</b>字／本文 <b>${fmt(len(F.dd_body.value))}</b>字`;
+  else if (mode === "rds") $("c-total").innerHTML = `本文 <b>${fmt(F.rd_body.value.length)}</b>字`;
   else if (mode === "ambi") $("c-total").innerHTML = `本文 <b>${fmt(amLen(F.am_body.value))}</b>字`;
   else if (mode === "ens") $("c-total").innerHTML = `スカウト本文 <b>${fmt(enLen(F.es_body.value))}</b>字`;
   else $("c-total").innerHTML = `仕事内容＋求める人材 <b>${fmt(lenNoSpace(F.body.value) + lenNoSpace(F.req.value))}</b>字`;
@@ -1186,34 +1270,35 @@ function onInput(){ $("sampleNote").hidden = true; clearTimeout(timer); timer = 
 Object.values(F).forEach(el => el.addEventListener("input", onInput));
 function fill(d){ for (const k in F) F[k].value = d[k] || ""; update(); }
 function clearAll(){
-  const keys = mode === "ambi" ? [...AM, ...AM_INFO].map(e => e[0]) : mode === "ens" ? [...ES, ...ES_INFO].map(e => e[0]) : mode === "doda" ? ["dd_co", ...DD.map(e => e[0])] : mode === "en" ? ["en_co", ...EN.map(e => e[0])] : mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
+  const keys = mode === "rds" ? [...RD, ...RD_INFO].map(e => e[0]) : mode === "ambi" ? [...AM, ...AM_INFO].map(e => e[0]) : mode === "ens" ? [...ES, ...ES_INFO].map(e => e[0]) : mode === "doda" ? ["dd_co", ...DD.map(e => e[0])] : mode === "en" ? ["en_co", ...EN.map(e => e[0])] : mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
   const d = Object.fromEntries(Object.entries(F).map(([k, el]) => [k, keys.includes(k) ? "" : el.value]));
-  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; (mode === "ambi" ? F.am_subj : mode === "ens" ? F.es_subj : mode === "doda" ? F.dd_subj : mode === "en" ? F.en_title : F.title).focus(); }
+  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; (mode === "rds" ? F.rd_subj : mode === "ambi" ? F.am_subj : mode === "ens" ? F.es_subj : mode === "doda" ? F.dd_subj : mode === "en" ? F.en_title : F.title).focus(); }
 $("clearBtn").onclick = clearAll; $("clearBtn2").onclick = clearAll;
 $("wsel").onchange = e => { W = +e.target.value; $("wlab").textContent = W; update(); };
-function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind","en","dmail","doffer","ens","ambi"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
+function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind","en","dmail","doffer","ens","ambi","rds","rlist"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
 const LEG_EN = $("legEn").textContent;
 function setMode(m){
   mode = m;
-  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout"); $("mode-en").setAttribute("aria-selected", m === "en"); $("mode-ens").setAttribute("aria-selected", m === "ens"); $("mode-doda").setAttribute("aria-selected", m === "doda"); $("mode-ambi").setAttribute("aria-selected", m === "ambi");
-  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout"; $("enFields").hidden = m !== "en"; $("dodaFields").hidden = m !== "doda"; $("esFields").hidden = m !== "ens"; $("amFields").hidden = m !== "ambi";
-  const isEn = m === "en" || m === "ens" || m === "ambi";
-  $("tab-en").hidden = m !== "en"; $("tab-ens").hidden = m !== "ens"; $("tab-ambi").hidden = m !== "ambi"; $("wselLab").hidden = $("wsel").hidden = $("legW").hidden = isEn || m === "doda"; $("legEn").hidden = !isEn;
-  if (isEn) $("legEn").textContent = m === "en" ? LEG_EN : m === "ambi" ? "AMBIのスマートフォンサイトと同じ文字サイズ・字間・幅で折り返します。1行の目安：件名17字／本文23字。上部の帯と求人欄は目安です" : "エンのスマートフォン用スカウト画面と同じ文字サイズ・幅で折り返します。1行の目安：件名20字／スカウト理由22字／スカウト本文25字"; $("legDd").hidden = m !== "doda";
+  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout"); $("mode-en").setAttribute("aria-selected", m === "en"); $("mode-ens").setAttribute("aria-selected", m === "ens"); $("mode-doda").setAttribute("aria-selected", m === "doda"); $("mode-ambi").setAttribute("aria-selected", m === "ambi"); $("mode-rds").setAttribute("aria-selected", m === "rds");
+  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout"; $("enFields").hidden = m !== "en"; $("dodaFields").hidden = m !== "doda"; $("esFields").hidden = m !== "ens"; $("amFields").hidden = m !== "ambi"; $("rdFields").hidden = m !== "rds";
+  const isEn = m === "en" || m === "ens" || m === "ambi" || m === "rds";
+  $("tab-en").hidden = m !== "en"; $("tab-ens").hidden = m !== "ens"; $("tab-ambi").hidden = m !== "ambi"; $("tab-rds").hidden = $("tab-rlist").hidden = m !== "rds"; $("wselLab").hidden = $("wsel").hidden = $("legW").hidden = isEn || m === "doda"; $("legEn").hidden = !isEn;
+  if (isEn) $("legEn").textContent = m === "en" ? LEG_EN : m === "rds" ? "リクルートダイレクトスカウトのスマートフォンサイトと同じ文字サイズ・幅で折り返します。1行の目安：件名20字／本文20字。上部の帯と求人欄は目安です" : m === "ambi" ? "AMBIのスマートフォンサイトと同じ文字サイズ・字間・幅で折り返します。1行の目安：件名17字／本文23字。上部の帯と求人欄は目安です" : "エンのスマートフォン用スカウト画面と同じ文字サイズ・幅で折り返します。1行の目安：件名20字／スカウト理由22字／スカウト本文25字"; $("legDd").hidden = m !== "doda";
   for (const t of ["dmail","doffer"]) $("tab-"+t).hidden = m !== "doda";
   $("props").innerHTML = ""; $("aiStatus").textContent = ""; $("gptText").hidden = true;
   for (const t of ["list","indeed","air"]) $("tab-"+t).hidden = m !== "job";
   for (const t of ["sair","sind"]) $("tab-"+t).hidden = m !== "scout";
-  $("pgTitle").textContent = m === "ambi" ? "AMBI スカウトプレビュー" : m === "ens" ? "エンダイレクト スカウトプレビュー" : m === "doda" ? "dodaダイレクト スカウトプレビュー" : m === "en" ? "エンダイレクト 原稿プレビュー" : m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
-  $("pgLead").textContent = m === "ambi" ? "スカウト文面を貼り付けると、欄ごとの文字数、AMBIのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "ens" ? "スカウト文面を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "doda" ? "スカウト文面を貼ると、欄ごとの文字数、dodaのお知らせメールとオファー詳細のスマホでの見え方、読みにくい箇所を確認できます。" : m === "en" ? "原稿を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
-  $("sampleNote").querySelector("span").textContent = m !== "scout" && m !== "doda" && m !== "ens" && m !== "ambi" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
+  $("pgTitle").textContent = m === "rds" ? "リクルートダイレクトスカウト プレビュー" : m === "ambi" ? "AMBI スカウトプレビュー" : m === "ens" ? "エンダイレクト スカウトプレビュー" : m === "doda" ? "dodaダイレクト スカウトプレビュー" : m === "en" ? "エンダイレクト 原稿プレビュー" : m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
+  $("pgLead").textContent = m === "rds" ? "スカウト文面を貼り付けると、欄ごとの文字数や、リクルートダイレクトスカウトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "ambi" ? "スカウト文面を貼り付けると、欄ごとの文字数、AMBIのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "ens" ? "スカウト文面を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "doda" ? "スカウト文面を貼ると、欄ごとの文字数、dodaのお知らせメールとオファー詳細のスマホでの見え方、読みにくい箇所を確認できます。" : m === "en" ? "原稿を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
+  $("sampleNote").querySelector("span").textContent = m !== "scout" && m !== "doda" && m !== "ens" && m !== "ambi" && m !== "rds" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
   try { localStorage.setItem(KEY + "-mode", m); } catch(e){}
   setTab(m === "doda" ? "dmail" : isEn ? m : m === "job" ? "list" : "sair");
   renderIssues();
 }
-$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout"); $("mode-en").onclick = () => setMode("en"); $("mode-ens").onclick = () => setMode("ens"); $("mode-doda").onclick = () => setMode("doda"); $("mode-ambi").onclick = () => setMode("ambi"); $("tab-ambi").onclick = () => setTab("ambi"); $("tab-dmail").onclick = () => setTab("dmail"); $("tab-doffer").onclick = () => setTab("doffer");
+$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout"); $("mode-en").onclick = () => setMode("en"); $("mode-ens").onclick = () => setMode("ens"); $("mode-doda").onclick = () => setMode("doda"); $("mode-ambi").onclick = () => setMode("ambi"); $("tab-ambi").onclick = () => setTab("ambi"); $("mode-rds").onclick = () => setMode("rds"); $("tab-rds").onclick = () => setTab("rds"); $("tab-rlist").onclick = () => setTab("rlist"); $("tab-dmail").onclick = () => setTab("dmail"); $("tab-doffer").onclick = () => setTab("doffer");
 $("tab-list").onclick = () => setTab("list"); $("tab-indeed").onclick = () => setTab("indeed"); $("tab-air").onclick = () => setTab("air"); $("tab-sair").onclick = () => setTab("sair"); $("tab-sind").onclick = () => setTab("sind");
 
+for (const k of ["co","title","subj","body"]) SAMPLE["rd_" + k] = SAMPLE["es_" + k];
 for (const k of ["co","title","subj"]) SAMPLE["am_" + k] = SAMPLE["es_" + k];
 SAMPLE.am_body = SAMPLE.es_body;
 const saved = load();
@@ -1223,11 +1308,12 @@ if (saved && Object.values(saved).some(v => v)) {
   if (!Object.keys(saved).some(k => k.startsWith("en_"))) for (const k in SAMPLE) if (k.startsWith("en_")) saved[k] = SAMPLE[k];
   if (!Object.keys(saved).some(k => k.startsWith("dd_"))) for (const k in SAMPLE) if (k.startsWith("dd_")) saved[k] = SAMPLE[k];
   if (!Object.keys(saved).some(k => k.startsWith("es_"))) for (const k in SAMPLE) if (k.startsWith("es_")) saved[k] = SAMPLE[k];
+  if (!Object.keys(saved).some(k => k.startsWith("rd_"))) for (const k in SAMPLE) if (k.startsWith("rd_")) saved[k] = SAMPLE[k];
   if (!Object.keys(saved).some(k => k.startsWith("am_"))) for (const k in SAMPLE) if (k.startsWith("am_")) saved[k] = SAMPLE[k];
   fill(saved); $("sampleNote").hidden = true;
 } else fill(SAMPLE);
 let savedMode = "job"; try { savedMode = localStorage.getItem(KEY + "-mode") || "job"; } catch(e){}
-setMode(["scout","en","doda","ens","ambi"].includes(savedMode) ? savedMode : "job");
+setMode(["scout","en","doda","ens","ambi","rds"].includes(savedMode) ? savedMode : "job");
 document.fonts?.ready.then(() => { enCache.clear(); if (mode !== "job" && mode !== "scout") update(); });
 
 /* ---------- AIの提案 ---------- */
@@ -1284,6 +1370,25 @@ ${issueText}
 【スカウト理由】${F.dd_reason.value}
 【スカウトメール本文】
 ${F.dd_body.value}`;
+  if (mode === "rds") return `あなたは求人スカウト文面の編集者です。下のリクルートダイレクトスカウトのスカウト文面を、スマホで読みやすくするための修正案を出してください。
+
+守ること：
+- 事実・数字・条件・会社名・固有名詞は1つも変えない。文面にない情報を足さない
+- スマホの1行は、件名・本文とも20字で折り返す
+- 欄ごとの上限（改行も1字に数える）：件名70字／本文4000字
+- {直近の会社名}は自動で置き換わる記号なので、そのまま残す
+- 件名は「訴求A×訴求B｜条件・数字」の形。！♪は付けない
+- ！・♪は使わず句点で結ぶ。「レジュメを拝見」「今回ご案内」「〜ください」は使わない。締めは「ご応募お待ちしております。」
+- 1〜3字だけ次の行に落ちる行をなくす。箇条書きは1行20字以内。1文は1行、文の途中で改行しない
+- 普通の会社員が書く、自然な日本語にする
+
+${forGpt ? `出力：直す箇所を最大8件、効果の大きい順に「■欄の名前（件名／本文）／元：／直し：／理由：（30字以内）」の形で並べる。前置き・まとめは書かない。最後に、反映した件名・本文の全文を【】の見出しつきで出す。` : `出力：JSON配列だけを返す。最大8件。[{"field":"本文","before":"文面の中の行をそのまま","after":"直した後","reason":"30字以内"}] field は「件名」「本文」のどちらか。before は1字も変えずに写す。直す必要がなければ [] を返す。`}
+
+自動チェックで見つかった点：
+${issueText}
+
+文面：
+${RD.map(([k, n]) => `【${n}】\n${F[k].value}`).join("\n")}`;
   if (mode === "ambi") return `あなたは求人スカウト文面の編集者です。下のAMBIのスカウト文面を、スマホで読みやすくするための修正案を出してください。
 
 守ること：
@@ -1378,8 +1483,8 @@ ${F.req.value}`;
 }
 const KEYOF = {"職種名":"title","キャッチコピー":"catch","仕事内容":"body","求める人材":"req","件名":"ssubj","Airワーク本文":"sair","Indeed本文":"sind", ...Object.fromEntries([...EN, ...DD.slice(1)].map(e => [e[1], e[0]]))};
 // 「スカウト理由」はdodaにもある欄名なので、エンのスカウトを開いているときだけこちらを使う
-const fieldKey = f => (mode === "ambi" && AM.find(e => e[1] === f)?.[0]) || (mode === "ens" && ES.find(e => e[1] === f)?.[0]) || KEYOF[f];
-const noText = () => (mode === "ambi" ? ["am_body"] : mode === "ens" ? ["es_why","es_body"] : mode === "doda" ? ["dd_reason","dd_body"] : mode === "en" ? ["en_sum","en_body","en_req"] : mode === "job" ? ["body","req"] : ["sair","sind"]).every(k => !F[k].value.trim());
+const fieldKey = f => (mode === "rds" && RD.find(e => e[1] === f)?.[0]) || (mode === "ambi" && AM.find(e => e[1] === f)?.[0]) || (mode === "ens" && ES.find(e => e[1] === f)?.[0]) || KEYOF[f];
+const noText = () => (mode === "rds" ? ["rd_body"] : mode === "ambi" ? ["am_body"] : mode === "ens" ? ["es_why","es_body"] : mode === "doda" ? ["dd_reason","dd_body"] : mode === "en" ? ["en_sum","en_body","en_req"] : mode === "job" ? ["body","req"] : ["sair","sind"]).every(k => !F[k].value.trim());
 const ERR = {not_granted:"AIの利用が許可されていないため、提案は使えません。", sampling_disabled:"このアカウントではAIの提案が使えません。", rate_limited:"少し時間をおいてから、もう一度押してください。", invalid_json:"提案をうまく受け取れませんでした。もう一度押してください。", session_expired:"ログインし直してから、もう一度押してください。", refused:"この原稿では提案を出せませんでした。"};
 
 $("aiBtn").onclick = async () => {
