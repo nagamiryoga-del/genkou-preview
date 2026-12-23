@@ -207,10 +207,44 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
 .en .e-apply .c{margin:0 15px 30px}
 .en .e-btn{margin:10px 10px 0;height:52px;line-height:52px;border-radius:8px;text-align:center;color:#fff;font-weight:700;font-size:16px;background:#ff424a}
 .en .e-btn.g{background:#2fd077}
+/* エン転職ダイレクトのスカウト（2026-12-23 求職者側のスカウト画面を採寸：幅375。件名16px・幅325／理由11px・幅245／本文13px・幅325） */
+.es .x-bar{height:31px;line-height:31px;background:#0ac3ff;color:#fff;text-align:center;font-size:16px}
+.es .x-page{padding:25px 10px 24px}
+.es .x-limit{display:flex;align-items:center;justify-content:center;gap:4px;height:16px;font-size:11px;font-weight:700}
+.es .x-limit svg{width:14px;height:14px;color:#ff6665}
+.es .x-limit b{font-size:16px;color:#ff6665}
+.es .e-secret{margin-top:15px;border-radius:5px;background:linear-gradient(115deg,#fde08c 0 14%,#fdb62f 34%,#ff9f1c 58%,#fcc83a 82%,#fdb62f);padding-top:12.5px}
+.es .e-secret::after{left:170px;border-top-color:#fdb62f}
+.es .x-card{background:#fff;border-radius:5px;margin-top:15px;padding:25px 15px 15px;box-shadow:0 2px 6px rgba(0,120,180,.12)}
+.es .x-subj{font-size:16px;line-height:24px;font-weight:700;width:325px}
+.es .x-co{font-size:14px;line-height:14px;margin-top:6px}
+.es .x-why{margin-top:15px;border-radius:5px;overflow:hidden}
+.es .x-why .h{height:36px;line-height:36px;background:#f90;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:3px}
+.es .x-why .h svg{width:15px;height:14px}
+.es .x-why .c{position:relative;height:95px;overflow:hidden;background:#fffcef;border:1px solid #f7efc9;border-top:0;border-radius:0 0 5px 5px;padding:10px}
+.es .x-why.open .c{height:auto;padding-bottom:42px}
+.es .x-set{display:flex}
+.es .x-ph{width:58px;flex:none;padding-right:5px;text-align:center}
+.es .x-ph i{display:grid;place-items:center;width:35px;height:46px;margin:0 auto 6.5px;background:#f2f2f2;border-radius:3px;color:#bbb}
+.es .x-ph i svg{width:22px;height:24px}
+.es .x-ph span{display:block;font-size:10px;line-height:10px;color:#999}
+.es .x-ph b{display:block;font-size:11px;line-height:11px;margin-top:3px}
+.es .t11{font-size:11px;line-height:16.5px;width:245px}
+.es .x-more{position:absolute;left:0;right:0;bottom:0;height:30px;border:0;background:linear-gradient(rgba(255,252,239,.55),#fffcef 85%);color:#4ac0ff;font:inherit;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.es .x-more svg{width:16px;height:9px}
+.es .x-why.open .x-more svg{transform:rotate(180deg)}
+.es .x-msg{margin-top:20px;border-top:1px solid #ddd;padding:20px 0 10px;font-size:13px;line-height:19.5px}
+.es .x-job{margin-top:20px;border-radius:5px;padding:0 15px 15px;background:linear-gradient(115deg,#fcc83a,#fdb62f 40%,#fcbf33)}
+.es .x-job .h{height:40px;line-height:40px;color:#fff;font-weight:700;font-size:15px;text-align:center}
+.es .x-job .c{background:#fff;border-radius:5px;padding:23px 15px 20px;color:#222;font-size:12px;line-height:1.3}
+.es .x-job .c b{display:block;font-size:16px;line-height:1.5;margin-bottom:6px}
+.es .e-btn{font-size:18px}
 @media (max-width:430px){.en .e-in{zoom:.85}}
 .en-meas{position:absolute;left:-9999px;top:0;width:331px;visibility:hidden;font-family:var(--f-en);word-break:break-all;white-space:pre-line}
 .en-meas.b{font-weight:700}
-#enFields textarea{min-height:84px}
+#enFields textarea,#esFields textarea{min-height:84px}
+#esFields .extra-grid{grid-template-columns:1fr 1fr;margin-bottom:12px}
+#esFields #f-es_body{min-height:380px}
 #enFields #f-en_body{min-height:380px} #enFields #f-en_req{min-height:170px}
 /* Airワーク採用ページ風 */
 .a-head{padding:14px;background:var(--accent-soft)}
@@ -254,6 +288,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <button role="tab" id="mode-job" aria-selected="true" type="button">求人原稿</button>
       <button role="tab" id="mode-scout" aria-selected="false" type="button">スカウト文面</button>
       <button role="tab" id="mode-en" aria-selected="false" type="button">エンダイレクト 原稿</button>
+      <button role="tab" id="mode-ens" aria-selected="false" type="button">エンダイレクト スカウト</button>
     </div>
   </div>
   <div class="ctrl">
@@ -294,6 +329,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
     </div>
     </div>
     <div id="enFields" hidden></div>
+    <div id="esFields" hidden></div>
     <div id="scoutFields" hidden>
     <div class="extra-grid">
       <div class="field"><label for="f-sco">会社名</label><input id="f-sco" type="text" autocomplete="off"></div>
@@ -323,6 +359,7 @@ details.extra summary{cursor:pointer;font-size:13px;color:var(--sub)}
       <button role="tab" id="tab-sair" aria-selected="false" type="button">Airワーク スカウト</button>
       <button role="tab" id="tab-sind" aria-selected="false" type="button">Indeed スカウト</button>
       <button role="tab" id="tab-en" aria-selected="false" type="button">エン転職ダイレクト</button>
+      <button role="tab" id="tab-ens" aria-selected="false" type="button">エン転職ダイレクト スカウト</button>
     </div>
     <div class="phone"><div class="screen" id="screen"></div></div>
     <div class="legend">
@@ -368,8 +405,15 @@ const enLen = s => Array.from(s.replace(/\n/g, "")).length; // エンの管理�
 $("enFields").innerHTML = `<div class="field"><label for="f-en_co">会社名</label><input id="f-en_co" type="text" autocomplete="off"></div>` + EN.map(([k, n, max, req]) => `<div class="field">
   <div class="field-head"><label for="f-${k}">${n}${req ? "（必須）" : ""}</label><span class="count" id="c-${k}"></span></div>
   ${EN_INPUT.includes(k) ? `<input id="f-${k}" type="text" autocomplete="off">` : `<textarea id="f-${k}" spellcheck="false"></textarea>`}</div>`).join("");
-const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind"), en_co:$("f-en_co"), ...Object.fromEntries(EN.map(e => [e[0], $("f-" + e[0])]))};
-const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ", ...Object.fromEntries(EN.map(e => [e[0], e[1]]))};
+/* エンのスカウト入力欄：[キー, 欄の名前, 上限, 文字サイズ, 折り返しの幅, 太字]。上限はスカウトテンプレートの登録画面の表示どおり。改行は字数に数えない */
+const ES = [["es_subj","スカウト件名",100,16,325,1],["es_why","スカウト理由",150,11,245,0],["es_body","スカウト本文",1500,13,325,0]];
+const ES_INFO = [["es_co","会社名"],["es_title","送る求人のタイトル"],["es_div","リクルーターの部署"],["es_name","リクルーターの名前"]];
+const ES_NOTE = {es_why:"「続きを見る」を押す前に読めるのは、最初の3行（約66字）です。", es_body:"エンの推奨文字数は600〜800字です。"};
+$("esFields").innerHTML = `<div class="extra-grid">${ES_INFO.map(([k, n]) => `<div class="field"><label for="f-${k}">${n}</label><input id="f-${k}" type="text" autocomplete="off"></div>`).join("")}</div>` + ES.map(([k, n]) => `<div class="field">
+  <div class="field-head"><label for="f-${k}">${n}（必須）</label><span class="count" id="c-${k}"></span></div>
+  ${k === "es_subj" ? `<input id="f-${k}" type="text" autocomplete="off">` : `<textarea id="f-${k}" spellcheck="false"></textarea>`}${ES_NOTE[k] ? `<p class="sc-note">${ES_NOTE[k]}</p>` : ""}</div>`).join("");
+const F = {title:$("f-title"), catch:$("f-catch"), type:$("f-type"), co:$("f-co"), loc:$("f-loc"), pay:$("f-pay"), body:$("f-body"), req:$("f-req"), sco:$("f-sco"), stitle:$("f-stitle"), ssubj:$("f-ssubj"), sair:$("f-sair"), sind:$("f-sind"), en_co:$("f-en_co"), ...Object.fromEntries([...EN, ...ES, ...ES_INFO].map(e => [e[0], $("f-" + e[0])]))};
+const NAMES = {title:"職種名", catch:"キャッチコピー", body:"仕事内容", req:"求める人材", ssubj:"Airワーク スカウト件名", sair:"Airワーク スカウト本文", sind:"Indeed 自動アプローチ", ...Object.fromEntries([...EN, ...ES].map(e => [e[0], e[1]]))};
 // スカウトの上限：Airワークの件名は30字目安（画面は100字まで入る）、本文は約500字を超えると送信できない（画面の表示は2000字）。Indeedの自動アプローチは300字
 const SUBJ_MAX = 30, SAIR_MAX = 500, SIND_MAX = 300;
 const CATCH_MAX = 30; // Airワークのキャッチコピーは30字を超えると保存できない
@@ -468,7 +512,31 @@ const SAMPLE = {
 ・人と話すことが好きな方`,
   en_loc:"東京都世田谷区", en_acc:"三軒茶屋駅から徒歩3分", en_time:"9:00〜18:00（休憩60分）", en_type:"正社員", en_term:"",
   en_pay:"月給25万円〜32万円\n※経験に応じて決定します", en_ex1:"", en_ex2:"", en_ex3:"", en_raise:"", en_bonus:"",
-  en_wel:"資格取得サポート", en_hol:"週2日休み", en_how:"", en_flow:"", en_tel:""
+  en_wel:"資格取得サポート", en_hol:"週2日休み", en_how:"", en_flow:"", en_tel:"",
+  es_co:"見本フィットネス株式会社（架空）", es_title:"パーソナルトレーナー（未経験歓迎）", es_div:"人事部", es_name:"見本 太郎",
+  es_subj:"未経験×研修3ヶ月｜駅3分・週2日休み・月給25万円〜32万円",
+  es_why:`接客のご経験があり、お客様のお話を丁寧に聞いてこられた点に魅力を感じ、ご連絡しました。
+当ジムでは、会員さまの目標に寄り添う力が活かせます。`,
+  es_body:`はじめまして。
+見本フィットネス株式会社の採用担当です。
+三軒茶屋の24時間ジムで、パーソナルトレーナーを募集しています。
+
+====✅この求人のポイント====
+✅研修3ヶ月で基礎から学べる
+✅月給25万円〜32万円
+✅週2日休み・残業ほぼなし
+✅資格の取得費用を会社が全額負担します
+
+【お任せする仕事】
+・トレーニングのサポート
+・マシンの使い方の説明
+・パーソナルトレーニング
+
+「体を動かす仕事がしたい」
+「人の役に立っている実感がほしい」
+そんな方にぴったりのお仕事です。
+
+ご応募お待ちしております。`
 };
 
 /* ---------- 文字幅とスマホの折り返し（genkou_check.py と同じ考え方） ---------- */
@@ -484,11 +552,11 @@ function cw(ch){
 const width = s => Array.from(s).reduce((a, ch) => a + cw(ch), 0);
 const KINSOKU = "、。，．・：；？！゛゜ヽヾゝゞ々ー）」』】〕〉》”’!?)]}%";
 /* エンダイレクトは字数でなく、実物と同じ文字サイズ・幅（331px）でブラウザに折り返させて、行の切れ目を読む */
-let enPx = 0; const enCache = new Map();
+let enPx = 0, enW = 331, enB = false; const enCache = new Map();
 const enMeas = document.body.appendChild(Object.assign(document.createElement("div"), {className:"en-meas"}));
 function enWrap(line){
-  const key = enPx + "|" + line; if (enCache.has(key)) return enCache.get(key);
-  enMeas.classList.toggle("b", enPx === 15 || enPx === 18); enMeas.style.fontSize = enPx + "px"; enMeas.textContent = line;
+  const key = [enPx, enW, enB, line].join("|"); if (enCache.has(key)) return enCache.get(key);
+  enMeas.classList.toggle("b", enB); enMeas.style.width = enW + "px"; enMeas.style.fontSize = enPx + "px"; enMeas.textContent = line;
   const n = enMeas.firstChild, out = [];
   if (!n) return [""];
   const rg = document.createRange(); let cur = "", top = null, i = 0;
@@ -502,7 +570,7 @@ function enWrap(line){
   if (enCache.size > 3000) enCache.clear();
   enCache.set(key, out); return out;
 }
-function withEn(px, fn){ const w = W; enPx = px; W = Math.floor(331 / px); try { return fn(); } finally { enPx = 0; W = w; } }
+function withEn(px, fn, wd = 331, b = px === 15 || px === 18){ const w = W; enPx = px; enW = wd; enB = !!b; W = Math.floor(wd / px); try { return fn(); } finally { enPx = 0; W = w; } }
 function wrap(line){
   if (enPx) return enWrap(line);
   const out = []; let cur = "", cwid = 0;
@@ -644,6 +712,7 @@ function runChecks(){
   const out = [];
   if (mode === "scout") return scoutChecks(out);
   if (mode === "en") return enChecks(out);
+  if (mode === "ens") return esChecks(out);
   const t = F.title.value, c = F.catch.value;
   for (const w of TITLE_BANNED) if (t.includes(w)) out.push({lv:"bad", key:"title", line:0, msg:`職種名に「${w}」は入れられません`, fix:"待遇や条件はキャッチコピーか本文で伝えます"});
   if (len(c) > CATCH_MAX) out.push({lv:"bad", key:"catch", line:0, msg:`キャッチコピーが${len(c)}字です`, fix:`Airワークは${CATCH_MAX}字を超えると保存できません。${len(c) - CATCH_MAX}字削ります`});
@@ -669,13 +738,33 @@ function scoutChecks(out){
     if (!v.trim()) continue;
     if (len(v) > max) out.push({lv:"bad", key:k, line:-1, msg:`本文が${len(v)}字です（上限${max}字）`, fix:`${why}。${len(v) - max}字削ります`});
     checkBlock(k, v, out);
+    scoutStyle(k, v, out);
+  }
+  if (sj && /[♪！!]/.test(sj)) out.push({lv:"warn", key:"ssubj", line:0, msg:"件名に！や♪が入っています", fix:"件名は「訴求A×訴求B｜条件・数字」の形で、！♪は付けません"});
+  return out;
+}
+function scoutStyle(k, v, out){
     const m = v.match(/[♪！!]/);
     if (m) out.push({lv:"warn", key:k, line:lineIndexOf(v, m[0]), msg:`スカウトに「${m[0]}」が入っています`, fix:"スカウトは！・♪を使わず、句点（。）で結びます"});
     for (const w of ["レジュメを拝見","今回ご案内","話を聞いてみたいかも","まだ応募を決めていなくても"]) if (v.includes(w)) out.push({lv:"warn", key:k, line:lineIndexOf(v, w), msg:`「${w}」`, fix:"スカウトでは使わない言い回しです"});
     const lastLine = v.trim().split("\n").pop();
     if (!/お待ちしております/.test(lastLine)) out.push({lv:"info", key:k, line:v.trim().split("\n").length - 1, msg:"締めが「ご応募お待ちしております。」になっていません", fix:"最後の行を「ご応募お待ちしております。」にします"});
+}
+function esChecks(out){
+  for (const [k, n, max, px, wd, b] of ES){
+    const v = F[k].value;
+    if (enLen(v) > max) out.push({lv:"bad", key:k, line:-1, msg:`${n}が${enLen(v)}字です（上限${max}字）`, fix:`${enLen(v) - max}字削ります`});
+    if (!v.trim()) continue;
+    if (k !== "es_subj") withEn(px, () => checkBlock(k, v, out), wd, b);
+    else {
+      const vis = withEn(px, () => wrap(v), wd, b), last = vis[vis.length - 1];
+      if (vis.length > 1 && width(last) <= 3) out.push({lv:"bad", key:k, line:0, msg:`「${last}」だけが次の行に落ちます`, fix:`あと${Math.ceil(width(last))}字短くすると${vis.length - 1}行に収まります`});
+      if (/[♪！!]/.test(v)) out.push({lv:"warn", key:k, line:0, msg:"件名に！や♪が入っています", fix:"件名は「訴求A×訴求B｜条件・数字」の形で、！♪は付けません"});
+    }
   }
-  if (sj && /[♪！!]/.test(sj)) out.push({lv:"warn", key:"ssubj", line:0, msg:"件名に！や♪が入っています", fix:"件名は「訴求A×訴求B｜条件・数字」の形で、！♪は付けません"});
+  if (F.es_body.value.trim()) scoutStyle("es_body", F.es_body.value, out);
+  const empty = ES.filter(e => !F[e[0]].value.trim());
+  if (empty.length) out.push({lv:"info", key:empty[0][0], line:-1, msg:`必須の欄が空です：${empty.map(e => e[1]).join("・")}`, fix:"エンの管理画面では必須の欄です"});
   return out;
 }
 
@@ -684,14 +773,15 @@ function counts(){
   const set = (id, k, max) => {
     const v = F[k].value, n = len(v), ns = lenNoSpace(v);
     let h = `<span><b>${fmt(ns)}</b>字</span>`;
-    if (k.startsWith("en_")) h = `<span class="${max && enLen(v) > max ? "over" : ""}"><b>${fmt(enLen(v))}</b>${max ? ` / ${fmt(max)}` : ""}字</span>`;
+    if (/^e[ns]_/.test(k)) h = `<span class="${max && enLen(v) > max ? "over" : ""}"><b>${fmt(enLen(v))}</b>${max ? ` / ${fmt(max)}` : ""}字</span>`;
     else if (k === "body" || k === "req" || k === "sair" || k === "sind") h += `<span>改行・空白込み ${fmt(n)}字</span><span>${v ? v.split("\n").length : 0}行</span>`;
-    if (max && !k.startsWith("en_")) h += `<span class="${n > max ? "over" : ""}">上限 ${max}字</span>`;
+    if (max && !/^e[ns]_/.test(k)) h += `<span class="${n > max ? "over" : ""}">上限 ${max}字</span>`;
     $(id).innerHTML = h;
   };
   set("c-title", "title"); set("c-catch", "catch", CATCH_MAX); set("c-body", "body"); set("c-req", "req");
   set("c-ssubj", "ssubj", SUBJ_MAX); set("c-sair", "sair", SAIR_MAX); set("c-sind", "sind", SIND_MAX);
   for (const [k,, max] of EN) if (max) set("c-" + k, k, max);
+  for (const [k,, max] of ES) set("c-" + k, k, max);
 }
 
 /* ---------- プレビュー ---------- */
@@ -752,6 +842,25 @@ function renderEn(box){
     <div class="e-apply"><div class="h">応募方法</div>${how("応募方法","en_how")}${how("入社までの流れ","en_flow")}${how("連絡先","en_tel")}</div>
     <div class="e-btn">応募ページ</div><div class="e-btn g">気になる</div></div></div>`;
 }
+let esOpen = false; // スカウト理由の「続きを見る」。実物と同じく、最初は閉じている
+function renderEs(box){
+  const t = k => { const [,,, px, wd, b] = ES.find(e => e[0] === k), v = F[k].value.replace(/\s+$/, ""); return v ? withEn(px, () => renderText(v), wd, b) : ""; };
+  const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  box.innerHTML = `<div class="e-in"><div class="x-bar">スカウト</div><div class="x-page">
+    <div class="x-limit">${sv('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>')}<span>応募期限まで <b>◯ 日</b>です。早めに応募をお願いします。</span></div>
+    <div class="e-secret"><b>シークレットスカウト</b>あなただけに公開された <u>非公開求人</u> です</div>
+    <div class="x-card">
+      <div class="x-subj">${t("es_subj") || "スカウト件名"}</div>
+      <div class="x-co">${val("es_co","会社名")}</div>
+      <div class="x-why${esOpen ? " open" : ""}"><div class="h">${sv('<path d="M12 4c5.500 0 9.500 3.200 9.500 7.500S17.500 19 12 19c-1 0-2-.1-2.900-.3L4 21l1.200-4C3.500 15.600 2.500 13.700 2.500 11.500 2.500 7.200 6.500 4 12 4z"/>')}スカウト理由</div>
+        <div class="c"><div class="x-set"><div class="x-ph"><i>${sv('<circle cx="12" cy="8" r="5"/><path d="M3 22c1-5 4.500-7 9-7s8 2 9 7"/>')}</i><span>${val("es_div","")}</span><b>${val("es_name","担当者名")}</b></div><div class="t11">${t("es_why")}</div></div>
+        <button class="x-more" type="button">${esOpen ? "閉じる" : "続きを見る"}<svg viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="1.500" aria-hidden="true"><path d="M1 1l7 7 7-7"/></svg></button></div></div>
+      <div class="x-msg">${t("es_body")}</div>
+    </div>
+    <div class="x-job"><div class="h">求人の詳細はこちら！</div><div class="c"><b>${val("es_title","求人タイトル")}</b>${val("es_co","会社名")}</div></div>
+    <div class="e-btn" style="margin-top:43px">応募ページ</div><div class="e-btn g">気になる</div></div></div>`;
+  box.querySelector(".x-more").onclick = () => { esOpen = !esOpen; renderEs(box); };
+}
 function renderPreview(){
   const box = $("screen"), W2 = `width:${W}em`;
   box.style.setProperty("--w", W + 1.9);
@@ -759,7 +868,9 @@ function renderPreview(){
   box.classList.toggle("ind", media === "indeed");
   box.classList.toggle("lst", media === "list");
   box.classList.toggle("sc", media === "sair" || media === "sind");
-  box.classList.toggle("en", media === "en");
+  box.classList.toggle("en", media === "en" || media === "ens");
+  box.classList.toggle("es", media === "ens");
+  if (media === "ens") return renderEs(box);
   if (media === "en") return renderEn(box);
   const coRaw = F.sco.value.trim() || F.co.value.trim();
   const co = esc(coRaw || "会社名"), coInit = esc(Array.from(coRaw.replace(/株式会社|有限会社|合同会社|[（(].*$/g, "").trim() || "社")[0]);
@@ -855,6 +966,7 @@ function renderIssues(){
   const n = lv => is.filter(i => i.lv === lv).length;
   if (mode === "scout") $("c-total").innerHTML = `Airワーク <b>${fmt(len(F.sair.value))}</b>字／Indeed <b>${fmt(len(F.sind.value))}</b>字`;
   else if (mode === "en") $("c-total").innerHTML = `具体的な仕事内容 <b>${fmt(enLen(F.en_body.value))}</b>字`;
+  else if (mode === "ens") $("c-total").innerHTML = `スカウト本文 <b>${fmt(enLen(F.es_body.value))}</b>字`;
   else $("c-total").innerHTML = `仕事内容＋求める人材 <b>${fmt(lenNoSpace(F.body.value) + lenNoSpace(F.req.value))}</b>字`;
   $("summary").innerHTML = is.length
     ? `<span class="pill bad">直したほうがいい ${n("bad")}</span><span class="pill warn">読みにくい ${n("warn")}</span><span class="pill info">言葉・重複 ${n("info")}</span>`
@@ -892,28 +1004,31 @@ function onInput(){ $("sampleNote").hidden = true; clearTimeout(timer); timer = 
 Object.values(F).forEach(el => el.addEventListener("input", onInput));
 function fill(d){ for (const k in F) F[k].value = d[k] || ""; update(); }
 function clearAll(){
-  const keys = mode === "en" ? ["en_co", ...EN.map(e => e[0])] : mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
+  const keys = mode === "ens" ? [...ES, ...ES_INFO].map(e => e[0]) : mode === "en" ? ["en_co", ...EN.map(e => e[0])] : mode === "scout" ? ["sco","stitle","ssubj","sair","sind"] : ["title","catch","type","co","loc","pay","body","req"];
   const d = Object.fromEntries(Object.entries(F).map(([k, el]) => [k, keys.includes(k) ? "" : el.value]));
-  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; (mode === "en" ? F.en_title : F.title).focus(); }
+  fill(d); $("sampleNote").hidden = true; save(); $("props").innerHTML = ""; $("aiStatus").textContent = ""; (mode === "ens" ? F.es_subj : mode === "en" ? F.en_title : F.title).focus(); }
 $("clearBtn").onclick = clearAll; $("clearBtn2").onclick = clearAll;
 $("wsel").onchange = e => { W = +e.target.value; $("wlab").textContent = W; update(); };
-function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind","en"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
+function setTab(m){ media = m; for (const t of ["list","indeed","air","sair","sind","en","ens"]) $("tab-"+t).setAttribute("aria-selected", m === t); $("screen").scrollTop = 0; renderPreview(); }
+const LEG_EN = $("legEn").textContent;
 function setMode(m){
   mode = m;
-  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout"); $("mode-en").setAttribute("aria-selected", m === "en");
-  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout"; $("enFields").hidden = m !== "en";
-  $("tab-en").hidden = m !== "en"; $("wselLab").hidden = $("wsel").hidden = $("legW").hidden = m === "en"; $("legEn").hidden = m !== "en";
+  $("mode-job").setAttribute("aria-selected", m === "job"); $("mode-scout").setAttribute("aria-selected", m === "scout"); $("mode-en").setAttribute("aria-selected", m === "en"); $("mode-ens").setAttribute("aria-selected", m === "ens");
+  $("jobFields").hidden = m !== "job"; $("scoutFields").hidden = m !== "scout"; $("enFields").hidden = m !== "en"; $("esFields").hidden = m !== "ens";
+  const isEn = m === "en" || m === "ens";
+  $("tab-en").hidden = m !== "en"; $("tab-ens").hidden = m !== "ens"; $("wselLab").hidden = $("wsel").hidden = $("legW").hidden = isEn; $("legEn").hidden = !isEn;
+  if (isEn) $("legEn").textContent = m === "en" ? LEG_EN : "エンのスマートフォン用スカウト画面と同じ文字サイズ・幅で折り返します。1行の目安：件名20字／スカウト理由22字／スカウト本文25字";
   $("props").innerHTML = ""; $("aiStatus").textContent = ""; $("gptText").hidden = true;
   for (const t of ["list","indeed","air"]) $("tab-"+t).hidden = m !== "job";
   for (const t of ["sair","sind"]) $("tab-"+t).hidden = m !== "scout";
-  $("pgTitle").textContent = m === "en" ? "エンダイレクト 原稿プレビュー" : m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
-  $("pgLead").textContent = m === "en" ? "原稿を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
-  $("sampleNote").querySelector("span").textContent = m !== "scout" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
+  $("pgTitle").textContent = m === "ens" ? "エンダイレクト スカウトプレビュー" : m === "en" ? "エンダイレクト 原稿プレビュー" : m === "job" ? "求人原稿プレビュー" : "スカウト文面プレビュー";
+  $("pgLead").textContent = m === "ens" ? "スカウト文面を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "en" ? "原稿を貼り付けると、欄ごとの文字数、エン転職ダイレクトのスマートフォンでの見え方、読みにくい箇所を確認できます。" : m === "job" ? "原稿を貼ると、文字数とIndeed・Airワークのスマホでの見え方、読みにくい箇所がすぐ出ます。" : "スカウト文面を貼ると、文字数とAirワーク・Indeedで届いたときのスマホでの見え方、読みにくい箇所がすぐ出ます。";
+  $("sampleNote").querySelector("span").textContent = m !== "scout" && m !== "ens" ? "いま入っているのは見本の原稿です（架空の会社）。消して自分の原稿を貼ってください。" : "いま入っているのは見本のスカウトです（架空の会社）。消して自分の文面を貼ってください。";
   try { localStorage.setItem(KEY + "-mode", m); } catch(e){}
-  setTab(m === "en" ? "en" : m === "job" ? "list" : "sair");
+  setTab(isEn ? m : m === "job" ? "list" : "sair");
   renderIssues();
 }
-$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout"); $("mode-en").onclick = () => setMode("en");
+$("mode-job").onclick = () => setMode("job"); $("mode-scout").onclick = () => setMode("scout"); $("mode-en").onclick = () => setMode("en"); $("mode-ens").onclick = () => setMode("ens");
 $("tab-list").onclick = () => setTab("list"); $("tab-indeed").onclick = () => setTab("indeed"); $("tab-air").onclick = () => setTab("air"); $("tab-sair").onclick = () => setTab("sair"); $("tab-sind").onclick = () => setTab("sind");
 
 const saved = load();
@@ -921,11 +1036,12 @@ if (saved && Object.values(saved).some(v => v)) {
   // スカウトが空のまま保存されている人には、スカウトだけ見本を入れる
   if (!["ssubj","sair","sind"].some(k => saved[k])) for (const k of ["sco","stitle","ssubj","sair","sind"]) saved[k] = SAMPLE[k];
   if (!Object.keys(saved).some(k => k.startsWith("en_"))) for (const k in SAMPLE) if (k.startsWith("en_")) saved[k] = SAMPLE[k];
+  if (!Object.keys(saved).some(k => k.startsWith("es_"))) for (const k in SAMPLE) if (k.startsWith("es_")) saved[k] = SAMPLE[k];
   fill(saved); $("sampleNote").hidden = true;
 } else fill(SAMPLE);
 let savedMode = "job"; try { savedMode = localStorage.getItem(KEY + "-mode") || "job"; } catch(e){}
-setMode(["scout","en"].includes(savedMode) ? savedMode : "job");
-document.fonts?.ready.then(() => { enCache.clear(); if (mode === "en") update(); });
+setMode(["scout","en","ens"].includes(savedMode) ? savedMode : "job");
+document.fonts?.ready.then(() => { enCache.clear(); if (mode === "en" || mode === "ens") update(); });
 
 /* ---------- AIの提案 ---------- */
 let sample = null, ctl = null;
@@ -958,6 +1074,25 @@ ${issueText}
 ${F.sair.value}
 【Indeed本文】
 ${F.sind.value}`;
+  if (mode === "ens") return `あなたは求人スカウト文面の編集者です。下のエン転職ダイレクトのスカウト文面を、スマホで読みやすくするための修正案を出してください。
+
+守ること：
+- 事実・数字・条件・会社名・固有名詞は1つも変えない。文面にない情報を足さない
+- スマホの1行は、件名20字／スカウト理由22字／スカウト本文25字で折り返す
+- 欄ごとの上限（改行は数えない）：件名100字／スカウト理由150字／スカウト本文1500字
+- 件名は「訴求A×訴求B｜条件・数字」の形。！♪は付けない
+- スカウト理由は、最初の3行（約66字）だけが先に見える。相手の経験のどこに魅力を感じたかを最初に書く
+- ！・♪は使わず句点で結ぶ。「レジュメを拝見」「今回ご案内」「〜ください」は使わない。締めは「ご応募お待ちしております。」
+- 1〜3字だけ次の行に落ちる行をなくす。箇条書きは1行25字以内。1文は1行、文の途中で改行しない
+- 普通の会社員が書く、自然な日本語にする
+
+${forGpt ? `出力：直す箇所を最大8件、効果の大きい順に「■欄の名前（スカウト件名／スカウト理由／スカウト本文）／元：／直し：／理由：（30字以内）」の形で並べる。前置き・まとめは書かない。最後に、反映した件名・理由・本文の全文を【】の見出しつきで出す。` : `出力：JSON配列だけを返す。最大8件。[{"field":"スカウト本文","before":"文面の中の行をそのまま","after":"直した後","reason":"30字以内"}] field は「スカウト件名」「スカウト理由」「スカウト本文」のどれか。before は1字も変えずに写す。直す必要がなければ [] を返す。`}
+
+自動チェックで見つかった点：
+${issueText}
+
+文面：
+${ES.map(([k, n]) => `【${n}】\n${F[k].value}`).join("\n")}`;
   if (mode === "en"){
     const filled = EN.filter(([k]) => F[k].value.trim());
     return `あなたは求人原稿の編集者です。下のエン転職ダイレクトの求人原稿を、スマホで読みやすくするための修正案を出してください。
@@ -1012,8 +1147,8 @@ ${F.body.value}
 【求める人材】
 ${F.req.value}`;
 }
-const KEYOF = {"職種名":"title","キャッチコピー":"catch","仕事内容":"body","求める人材":"req","件名":"ssubj","Airワーク本文":"sair","Indeed本文":"sind", ...Object.fromEntries(EN.map(e => [e[1], e[0]]))};
-const noText = () => (mode === "en" ? ["en_sum","en_body","en_req"] : mode === "job" ? ["body","req"] : ["sair","sind"]).every(k => !F[k].value.trim());
+const KEYOF = {"職種名":"title","キャッチコピー":"catch","仕事内容":"body","求める人材":"req","件名":"ssubj","Airワーク本文":"sair","Indeed本文":"sind", ...Object.fromEntries([...EN, ...ES].map(e => [e[1], e[0]]))};
+const noText = () => (mode === "ens" ? ["es_why","es_body"] : mode === "en" ? ["en_sum","en_body","en_req"] : mode === "job" ? ["body","req"] : ["sair","sind"]).every(k => !F[k].value.trim());
 const ERR = {not_granted:"AIの利用が許可されていないため、提案は使えません。", sampling_disabled:"このアカウントではAIの提案が使えません。", rate_limited:"少し時間をおいてから、もう一度押してください。", invalid_json:"提案をうまく受け取れませんでした。もう一度押してください。", session_expired:"ログインし直してから、もう一度押してください。", refused:"この原稿では提案を出せませんでした。"};
 
 $("aiBtn").onclick = async () => {
